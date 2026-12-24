@@ -1,0 +1,1511 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 16%22><path d=%22M8 1 L15 6 L8 15 L1 6 Z%22 fill=%22%23F5D061%22/></svg>" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>JIEgi • XAUUSD — 38-Indicator Holographic Orbital Radar</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<script src="https://unpkg.com/lightweight-charts@4.2.1/dist/lightweight-charts.standalone.production.js"></script>
+<style>
+  :root {
+    --bg: #04070D;
+    --glass: rgba(10, 16, 28, 0.68);
+    --line: rgba(56, 189, 248, 0.18);
+    --gold: #F5D061;
+    --gold2: #EAB308;
+    --cyan: #00E5FF;
+    --ice: #9BE8FF;
+    --buy: #00F5A0;
+    --sell: #FF3366;
+    --amber: #FBBF24;
+    --txt: #E6EEF8;
+    --muted: #7C8BA1;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; }
+  body {
+    background:
+      radial-gradient(ellipse 55% 50% at 50% 40%, rgba(0, 229, 255, 0.055), transparent 70%),
+      radial-gradient(ellipse 40% 40% at 12% 90%, rgba(234, 179, 8, 0.035), transparent 70%),
+      radial-gradient(ellipse 40% 40% at 90% 10%, rgba(0, 245, 160, 0.03), transparent 70%),
+      var(--bg);
+    color: var(--txt);
+    font-family: 'Inter', system-ui, sans-serif;
+    overflow: hidden;
+  }
+  .mono { font-family: 'JetBrains Mono', monospace; }
+
+  .app {
+    height: 100vh;
+    display: grid;
+    grid-template-rows: 72px minmax(0, 1.62fr) minmax(0, 0.86fr);
+    gap: 14px;
+    padding: 14px 18px 16px;
+  }
+
+  .glass {
+    background: var(--glass);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    backdrop-filter: blur(14px);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.04), 0 10px 40px rgba(0,0,0,0.45);
+    position: relative;
+  }
+
+  /* ---------- header ---------- */
+  header.top {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: 16px;
+  }
+  .brand { display: flex; align-items: center; gap: 14px; min-width: 0; }
+  .logo { width: 44px; height: 44px; flex: none; filter: drop-shadow(0 0 10px rgba(245, 208, 97, 0.55)); }
+  .brand-name {
+    font-size: 28px; font-weight: 700; letter-spacing: 0.01em; white-space: nowrap;
+    background: linear-gradient(180deg, #FFF4C7 0%, #F5D061 45%, #C99A1E 100%);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .brand-name .dot { color: #C99A1E; -webkit-text-fill-color: #C99A1E; margin: 0 6px; }
+  .brand-name .sym { color: #F8FAFC; -webkit-text-fill-color: #F8FAFC; font-weight: 600; }
+  .brand-sub { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--muted); letter-spacing: 0.12em; margin-top: 2px; white-space: nowrap; }
+
+  .center-pills { display: flex; align-items: center; gap: 10px; }
+  .pill {
+    height: 38px; padding: 0 16px; border-radius: 999px;
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(10, 16, 28, 0.75);
+    border: 1px solid rgba(148, 163, 184, 0.22);
+    font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 600; letter-spacing: 0.1em;
+    color: #CBD5E1; white-space: nowrap;
+  }
+  .live-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--buy); box-shadow: 0 0 10px var(--buy); animation: pulse 1.8s infinite; }
+  .live-dot.off { background: var(--amber); box-shadow: 0 0 10px var(--amber); }
+  @keyframes pulse { 0%,100% { opacity: 1; transform: scale(1);} 50% { opacity: 0.4; transform: scale(0.8);} }
+  .tf-group { padding: 0 4px; gap: 2px; }
+  .tf-btn {
+    height: 30px; padding: 0 12px; border-radius: 999px; border: none; cursor: pointer;
+    background: transparent; color: #94A3B8; font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 600;
+  }
+  .tf-btn.active { background: rgba(0, 229, 255, 0.14); color: var(--cyan); box-shadow: inset 0 0 0 1px rgba(0,229,255,0.45), 0 0 12px rgba(0,229,255,0.2); }
+  .news-pill.clear { color: var(--buy); border-color: rgba(0, 245, 160, 0.45); box-shadow: 0 0 16px rgba(0,245,160,0.12); }
+  .news-pill.blocked { color: #FCA5A5; border-color: rgba(255, 51, 102, 0.6); background: rgba(60, 12, 24, 0.7); box-shadow: 0 0 18px rgba(255,51,102,0.25); }
+  .news-pill.blocked .nd { background: var(--sell); box-shadow: 0 0 10px var(--sell); }
+  .news-pill .nd { width: 8px; height: 8px; border-radius: 50%; background: var(--buy); box-shadow: 0 0 10px var(--buy); }
+  .auto-btn {
+    height: 38px; padding: 0 16px; border-radius: 999px; cursor: pointer;
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(10, 16, 28, 0.75); border: 1px solid rgba(245, 208, 97, 0.35);
+    color: var(--gold); font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 700; letter-spacing: 0.1em;
+    white-space: nowrap;
+  }
+  .auto-btn .led { width: 8px; height: 8px; border-radius: 50%; background: #475569; }
+  .auto-btn.on { border-color: rgba(0,245,160,0.7); color: var(--buy); box-shadow: 0 0 18px rgba(0,245,160,0.25); }
+  .auto-btn.on .led { background: var(--buy); box-shadow: 0 0 10px var(--buy); animation: pulse 1.4s infinite; }
+
+  .balance-card {
+    justify-self: end; height: 64px; min-width: 290px; padding: 8px 16px 8px 18px;
+    display: flex; align-items: center; justify-content: space-between; gap: 18px;
+    border-color: rgba(0, 229, 255, 0.28);
+  }
+  .bal-label { font-size: 10px; letter-spacing: 0.18em; color: #94A3B8; font-weight: 600; }
+  .bal-value { font-family: 'JetBrains Mono', monospace; font-size: 28px; font-weight: 700; color: #F8FAFC; line-height: 1.1; transition: color 0.3s, text-shadow 0.3s; text-shadow: 0 0 18px rgba(0,229,255,0.25); white-space: nowrap; }
+  .bal-value.up { color: var(--buy); text-shadow: 0 0 22px rgba(0,245,160,0.7); }
+  .bal-value.down { color: var(--sell); text-shadow: 0 0 22px rgba(255,51,102,0.7); }
+  .bal-arrow { font-size: 20px; margin-left: 6px; font-weight: 700; } .bal-arrow.up { color: var(--buy); text-shadow: 0 0 12px rgba(0,245,160,0.8); } .bal-arrow.dn { color: var(--sell); text-shadow: 0 0 12px rgba(255,51,102,0.8); }
+  #spark { width: 110px; height: 40px; }
+
+  /* ---------- middle ---------- */
+  .middle { display: grid; grid-template-columns: minmax(190px, 17fr) 61fr minmax(230px, 22fr); gap: 10px; min-height: 0; }
+  .card-title { font-size: 12px; font-weight: 700; letter-spacing: 0.16em; color: #D6E2F0; display: flex; align-items: center; gap: 8px; white-space: nowrap; }
+  .info-i { width: 15px; height: 15px; border-radius: 50%; border: 1px solid #64748B; color: #94A3B8; font-size: 10px; display: inline-flex; align-items: center; justify-content: center; font-style: normal; }
+
+  .conviction { padding: 20px 22px; display: flex; flex-direction: column; min-height: 0; overflow: hidden; }
+  .conv-pct {
+    margin-top: 14px; font-family: 'JetBrains Mono', monospace; font-size: clamp(48px, 5.6vw, 84px); font-weight: 700; line-height: 1;
+    color: var(--buy); text-shadow: 0 0 30px rgba(0,245,160,0.45); letter-spacing: -0.02em;
+  }
+  .conv-pct.sell { color: var(--sell); text-shadow: 0 0 30px rgba(255,51,102,0.45); }
+  .conv-pct.wait { color: var(--ice); text-shadow: 0 0 26px rgba(0,229,255,0.35); }
+  .conv-pct.news { color: var(--amber); text-shadow: 0 0 26px rgba(251,191,36,0.4); }
+  .conv-bias { margin-top: 8px; font-size: 14px; font-weight: 700; letter-spacing: 0.12em; color: var(--buy); white-space: nowrap; }
+  .conv-bias.sell { color: var(--sell); } .conv-bias.wait { color: #9FB3C8; } .conv-bias.news { color: var(--amber); }
+  .seg-bar { margin-top: 18px; display: grid; grid-template-columns: repeat(20, 1fr); gap: 4px; height: 26px; }
+  .seg { border-radius: 3px; background: rgba(148, 163, 184, 0.10); border: 1px solid rgba(148, 163, 184, 0.08); transition: background 0.4s, box-shadow 0.4s; }
+  .seg.on { background: linear-gradient(180deg, #5CFFC0, #00C985); box-shadow: 0 0 10px rgba(0,245,160,0.55); }
+  .seg.on.sell { background: linear-gradient(180deg, #FF7A9A, #E11D48); box-shadow: 0 0 10px rgba(255,51,102,0.55); }
+  .seg.on.wait { background: linear-gradient(180deg, #7DEEFF, #00B8D9); box-shadow: 0 0 10px rgba(0,229,255,0.45); }
+  .seg.on.news { background: linear-gradient(180deg, #FDE68A, #D97706); box-shadow: 0 0 10px rgba(251,191,36,0.5); }
+  .seg-scale { display: flex; justify-content: space-between; margin-top: 6px; font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #94A3B8; }
+  .seg-scale .thr { color: var(--gold); }
+  .conv-sub { margin-top: 10px; font-size: 12px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .prob-row { margin-top: 12px; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .prob-box { padding: 7px 10px; border-radius: 10px; background: rgba(4, 7, 13, 0.55); border: 1px solid rgba(148,163,184,0.12); }
+  .prob-box .k { font-size: 10px; letter-spacing: 0.14em; color: #94A3B8; font-weight: 600; }
+  .prob-box .v { font-family: 'JetBrains Mono', monospace; font-size: 16px; font-weight: 700; margin-top: 2px; }
+  .prob-box.b .v { color: var(--buy); } .prob-box.s .v { color: var(--sell); }
+  .conv-foot { margin-top: auto; padding-top: 12px; border-top: 1px solid rgba(148,163,184,0.12); display: flex; flex-direction: column; gap: 8px; }
+  .spec-line { font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #CBD5E1; white-space: nowrap; letter-spacing: 0.02em; }
+  .spec-line b { color: var(--gold); font-weight: 600; }
+  .basket-line { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #94A3B8; white-space: nowrap; }
+  .basket-line .pnl { font-size: 15px; font-weight: 700; color: #CBD5E1; }
+  .basket-line .pnl.pos { color: var(--buy); } .basket-line .pnl.neg { color: var(--sell); }
+
+  .radar-card { display: flex; flex-direction: column; min-height: 0; overflow: visible; position: relative; background: transparent; border: none; }
+  .radar-card::before { content: ''; position: absolute; left: 50%; top: 47%; width: 120%; height: 120%; transform: translate(-50%, -50%);
+    background: radial-gradient(ellipse 42% 46% at 50% 50%, rgba(0, 229, 255, 0.13), rgba(0, 140, 200, 0.05) 45%, transparent 72%); pointer-events: none; z-index: 0; }
+  .radar-card > * { position: relative; z-index: 1; }
+  .radar-wrap { flex: 1; position: relative; min-height: 0; }
+  #radarCanvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  .radar-tip {
+    position: absolute; pointer-events: none; z-index: 5; display: none;
+    padding: 8px 10px; border-radius: 10px; background: rgba(4, 7, 13, 0.92);
+    border: 1px solid rgba(0, 229, 255, 0.4); box-shadow: 0 0 18px rgba(0,229,255,0.2);
+    font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #E2E8F0; white-space: nowrap;
+  }
+  .radar-tip .tn { font-weight: 700; color: var(--gold); margin-bottom: 3px; }
+  .radar-caption { text-align: center; padding: 2px 12px 4px; }
+  .radar-caption .c1 { font-size: 13px; font-weight: 600; letter-spacing: 0.18em; color: #E2E8F0; white-space: nowrap; }
+  .radar-caption .c2 { margin-top: 4px; font-size: 11px; font-weight: 600; letter-spacing: 0.22em; color: var(--gold); white-space: nowrap; }
+
+  .decision-card { padding: 16px; display: flex; flex-direction: column; gap: 12px; min-height: 0; }
+  .decision-card { padding: 12px; }
+  .bezel {
+    flex: 1; min-height: 0; border-radius: 28px; padding: 12px;
+    display: flex; flex-direction: column; gap: 12px;
+    position: relative;
+    background:
+      linear-gradient(160deg, rgba(241,245,249,0.55) 0%, rgba(100,116,139,0.35) 14%, rgba(15,23,42,0.85) 38%, rgba(15,23,42,0.9) 62%, rgba(148,163,184,0.45) 88%, rgba(226,232,240,0.5) 100%);
+    border: 1px solid rgba(226, 232, 240, 0.35);
+    box-shadow:
+      inset 0 1px 1px rgba(255,255,255,0.55),
+      inset 1px 0 1px rgba(255,255,255,0.28),
+      inset 0 -2px 3px rgba(0,0,0,0.7),
+      inset 0 0 0 5px rgba(8, 12, 22, 0.85),
+      inset 0 0 0 6px rgba(203, 213, 225, 0.28),
+      0 0 28px rgba(0, 229, 255, 0.10),
+      0 18px 44px rgba(0,0,0,0.65);
+  }
+  .dbtn {
+    flex: 1; min-height: 0; border-radius: 18px; position: relative; overflow: hidden;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
+    background: linear-gradient(180deg, rgba(30, 41, 59, 0.55), rgba(6, 10, 18, 0.85));
+    border: 1px solid rgba(148, 163, 184, 0.28);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.18), inset 0 -12px 26px rgba(0,0,0,0.5);
+    transition: all 0.45s ease;
+  }
+  .dbtn::before { content: ''; position: absolute; left: 6%; right: 6%; top: 3%; height: 40%; border-radius: 50% 50% 45% 45%; background: linear-gradient(180deg, rgba(255,255,255,0.22), rgba(255,255,255,0.02)); pointer-events: none; z-index: 2; }
+  .dbtn::after { content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; box-shadow: inset 0 0 0 1px rgba(255,255,255,0.06); }
+  .dbtn .dl { font-size: clamp(28px, 2.8vw, 44px); font-weight: 800; letter-spacing: 0.08em; color: #E2E8F0; line-height: 1; position: relative; z-index: 3; }
+  .dbtn .ds { font-size: 12px; font-weight: 700; letter-spacing: 0.22em; color: #94A3B8; position: relative; z-index: 3; }
+  .dbtn .da { font-size: clamp(26px, 2.6vw, 40px); line-height: 1; color: #CBD5E1; margin-top: 2px; font-weight: 900; position: relative; z-index: 3; -webkit-text-stroke: 1px currentColor; }
+  /* standby tinted glass so it never looks flat grey */
+  .dbtn.buy { background: radial-gradient(ellipse 90% 85% at 50% 55%, rgba(0, 245, 160, 0.10), rgba(0, 50, 34, 0.35) 65%, rgba(3, 10, 14, 0.92)); border-color: rgba(0,245,160,0.28); }
+  .dbtn.sell { background: radial-gradient(ellipse 90% 85% at 50% 55%, rgba(255, 51, 102, 0.10), rgba(60, 8, 24, 0.35) 65%, rgba(12, 4, 8, 0.92)); border-color: rgba(255,51,102,0.26); }
+  .dbtn.buy .dl { color: #D9FFEF; text-shadow: 0 0 14px rgba(0,245,160,0.35); }
+  .dbtn.sell .dl { color: #FFE3EB; text-shadow: 0 0 14px rgba(255,51,102,0.35); }
+  .dbtn.buy .da { color: #8CFFD0; text-shadow: 0 0 12px rgba(0,245,160,0.5); }
+  .dbtn.sell .da { color: #FF9AB4; text-shadow: 0 0 12px rgba(255,51,102,0.5); }
+  /* leading side in standby: rich luminous neon glass */
+  .dbtn.buy.lean { background: radial-gradient(ellipse 85% 80% at 50% 50%, rgba(0, 245, 160, 0.34), rgba(0, 120, 78, 0.42) 55%, rgba(0, 40, 28, 0.75) 80%, rgba(2, 12, 12, 0.95)); border-color: rgba(0,245,160,0.75);
+    box-shadow: 0 0 30px rgba(0,245,160,0.38), inset 0 0 34px rgba(0,245,160,0.30), inset 0 1px 0 rgba(255,255,255,0.35); }
+  .dbtn.sell.lean { background: radial-gradient(ellipse 85% 80% at 50% 50%, rgba(255, 51, 102, 0.36), rgba(150, 18, 52, 0.45) 55%, rgba(60, 6, 22, 0.78) 80%, rgba(12, 3, 7, 0.95)); border-color: rgba(255,51,102,0.75);
+    box-shadow: 0 0 30px rgba(255,51,102,0.38), inset 0 0 34px rgba(255,51,102,0.30), inset 0 1px 0 rgba(255,255,255,0.35); }
+  .dbtn.lean .dl { color: #FFFFFF; }
+  .dbtn.buy.lean .dl { text-shadow: 0 0 18px rgba(0,245,160,0.95), 0 0 4px rgba(255,255,255,0.6); }
+  .dbtn.sell.lean .dl { text-shadow: 0 0 18px rgba(255,51,102,0.95), 0 0 4px rgba(255,255,255,0.6); }
+  .dbtn.buy.lean .ds { color: #C9FFE9; } .dbtn.sell.lean .ds { color: #FFD6E1; }
+  .dbtn.buy.lean .da { color: #EFFFF8; text-shadow: 0 0 20px rgba(0,245,160,1); }
+  .dbtn.sell.lean .da { color: #FFF0F4; text-shadow: 0 0 20px rgba(255,51,102,1); }
+  .dbtn.buy.active { background: radial-gradient(ellipse 80% 80% at 50% 50%, rgba(0, 245, 160, 0.55), rgba(0, 150, 96, 0.55) 50%, rgba(0, 60, 40, 0.8) 78%, rgba(4, 12, 14, 0.95)); border-color: rgba(124,255,203,0.95); box-shadow: 0 0 46px rgba(0,245,160,0.6), inset 0 0 40px rgba(0,245,160,0.4), inset 0 1px 0 rgba(255,255,255,0.45); }
+  .dbtn.buy.active .dl, .dbtn.buy.active .da { color: #FFFFFF; text-shadow: 0 0 24px rgba(0,245,160,1), 0 0 6px #fff; }
+  .dbtn.buy.active .ds { color: #E6FFF5; }
+  .dbtn.sell.active { background: radial-gradient(ellipse 80% 80% at 50% 50%, rgba(255, 51, 102, 0.55), rgba(190, 24, 66, 0.55) 50%, rgba(80, 8, 28, 0.82) 78%, rgba(12, 4, 8, 0.95)); border-color: rgba(255,138,170,0.95); box-shadow: 0 0 46px rgba(255,51,102,0.6), inset 0 0 40px rgba(255,51,102,0.4), inset 0 1px 0 rgba(255,255,255,0.45); }
+  .dbtn.sell.active .dl, .dbtn.sell.active .da { color: #FFFFFF; text-shadow: 0 0 24px rgba(255,51,102,1), 0 0 6px #fff; }
+  .dbtn.sell.active .ds { color: #FFE9EF; }
+  .votes-btn {
+    height: 36px; border-radius: 10px; cursor: pointer; flex: none;
+    background: rgba(4, 7, 13, 0.6); border: 1px solid rgba(245, 208, 97, 0.35); color: var(--gold);
+    font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 700; letter-spacing: 0.14em;
+  }
+  .votes-btn:hover { background: rgba(245, 208, 97, 0.08); }
+
+  /* ---------- bottom ---------- */
+  .bottom { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; min-height: 0; }
+  .chart-card { display: flex; flex-direction: column; min-height: 0; overflow: hidden; padding: 12px 14px 8px; }
+  .chart-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 0 4px 8px; white-space: nowrap; }
+  .ch-left { display: flex; align-items: baseline; gap: 12px; min-width: 0; }
+  .ch-sym { font-size: 18px; font-weight: 800; letter-spacing: 0.06em; }
+  .ch-live { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--buy); letter-spacing: 0.12em; display: inline-flex; align-items: center; gap: 6px; }
+  .ch-price { font-family: 'JetBrains Mono', monospace; font-size: 20px; font-weight: 700; color: var(--buy); }
+  .ch-price.down { color: var(--sell); }
+  .ch-meta { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #94A3B8; }
+  .ch-badge { font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 700; letter-spacing: 0.12em; padding: 4px 10px; border-radius: 999px; border: 1px solid rgba(148,163,184,0.25); color: #94A3B8; }
+  .ch-badge.buy { color: var(--buy); border-color: rgba(0,245,160,0.55); box-shadow: 0 0 12px rgba(0,245,160,0.2); }
+  .ch-badge.sell { color: var(--sell); border-color: rgba(255,51,102,0.55); box-shadow: 0 0 12px rgba(255,51,102,0.2); }
+  .chart-body { flex: 1; position: relative; min-height: 0; }
+  #chartContainer { position: absolute; inset: 0; }
+  .chart-foot { display: flex; justify-content: space-between; padding: 6px 4px 2px; font-family: 'JetBrains Mono', monospace; font-size: 10px; color: #64748B; letter-spacing: 0.1em; white-space: nowrap; }
+
+  .stream-card { display: flex; flex-direction: column; min-height: 0; overflow: hidden; padding: 12px 16px 10px; }
+  .stream-head { display: flex; justify-content: space-between; align-items: center; padding-bottom: 8px; border-bottom: 1px solid rgba(148,163,184,0.12); }
+  .rt { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--buy); letter-spacing: 0.14em; display: inline-flex; align-items: center; gap: 6px; }
+  .stream-body { flex: 1; min-height: 0; overflow: hidden; padding-top: 8px; font-family: 'JetBrains Mono', monospace; font-size: 12px; line-height: 1.75; }
+  .srow { display: grid; grid-template-columns: 70px 150px 1fr; gap: 10px; white-space: nowrap; }
+  .srow .t { color: #64748B; }
+  .srow .k { color: #CBD5E1; font-weight: 600; overflow: hidden; text-overflow: ellipsis; }
+  .srow .m { color: #94A3B8; overflow: hidden; text-overflow: ellipsis; }
+  .srow .m b { font-weight: 600; }
+  .g { color: var(--buy); } .r { color: var(--sell); } .c { color: var(--cyan); } .y { color: var(--gold); } .a { color: var(--amber); }
+  .stream-foot { padding-top: 6px; border-top: 1px dashed rgba(148,163,184,0.14); font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #64748B; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+  /* ---------- modal ---------- */
+  .backdrop { position: fixed; inset: 0; background: rgba(2, 4, 8, 0.7); backdrop-filter: blur(6px); opacity: 0; pointer-events: none; transition: opacity 0.25s; z-index: 40; }
+  .backdrop.open { opacity: 1; pointer-events: auto; }
+  .modal {
+    position: fixed; top: 50%; left: 50%; transform: translate(-50%, -48%) scale(0.98); width: min(1080px, 94vw); max-height: 88vh;
+    opacity: 0; pointer-events: none; transition: all 0.25s; z-index: 50; padding: 18px 20px; display: flex; flex-direction: column;
+    background: rgba(8, 12, 22, 0.96);
+  }
+  .modal.open { opacity: 1; pointer-events: auto; transform: translate(-50%, -50%) scale(1); }
+  .modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+  .modal-close { background: transparent; border: 1px solid rgba(148,163,184,0.3); color: #CBD5E1; border-radius: 8px; padding: 4px 10px; cursor: pointer; }
+  .modal-body { overflow: auto; }
+  .vote-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+  .vitem { padding: 8px 10px; border-radius: 10px; background: rgba(4,7,13,0.6); border: 1px solid rgba(148,163,184,0.12); border-left: 3px solid #475569; }
+  .vitem.buy { border-left-color: var(--buy); } .vitem.sell { border-left-color: var(--sell); } .vitem.flt { border-left-color: var(--gold); }
+  .vitem .vn { font-size: 12px; font-weight: 600; color: #E2E8F0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .vitem .vv { font-family: 'JetBrains Mono', monospace; font-size: 10px; color: #7C8BA1; margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .vitem .vs { font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 700; margin-top: 2px; }
+  .modal-actions { display: flex; justify-content: flex-end; margin-top: 12px; }
+  .btn-danger { background: rgba(255,51,102,0.12); border: 1px solid rgba(255,51,102,0.5); color: #FF8AAA; border-radius: 8px; padding: 6px 12px; cursor: pointer; font-family: 'JetBrains Mono', monospace; font-size: 11px; }
+
+  a[href*="tradingview"], #tv-attr-logo { display: none !important; }
+
+  /* ambient conviction aura (breathes when max(p_buy, p_sell) > 50%) */
+  .aura { position: fixed; inset: 0; pointer-events: none; z-index: 0; opacity: 0; transition: opacity 1.2s ease; }
+  .aura::before, .aura::after { content: ''; position: absolute; inset: -10%; }
+  .aura::before { background: radial-gradient(ellipse 46% 52% at 50% 42%, var(--aura-c, rgba(0,229,255,0.0)), transparent 70%); animation: auraBreathe 4.6s ease-in-out infinite; }
+  .aura::after { box-shadow: inset 0 0 140px 30px var(--aura-e, rgba(0,0,0,0)); animation: auraBreathe 4.6s ease-in-out infinite reverse; }
+  @keyframes auraBreathe { 0%, 100% { opacity: 0.55; transform: scale(0.98); } 50% { opacity: 1; transform: scale(1.03); } }
+  .app { position: relative; z-index: 1; }
+
+  /* ---- compact conviction glass orb ---- */
+  .conviction-col { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; min-height: 0; position: relative; }
+  .conv-orb-wrap { animation: orbBob 6s ease-in-out infinite; }
+  @keyframes orbBob { 0%, 100% { transform: translateY(-5px); } 50% { transform: translateY(6px); } }
+  .conv-orb {
+    --orbc: #00E5FF;
+    position: relative; width: min(100%, 196px); aspect-ratio: 1 / 1;
+    border-radius: 50%;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+    background:
+      radial-gradient(circle at 32% 26%, rgba(255,255,255,0.16), rgba(255,255,255,0.02) 28%, transparent 45%),
+      radial-gradient(circle at 50% 55%, rgba(12, 22, 38, 0.55), rgba(4, 7, 13, 0.88) 78%);
+    border: 1.5px solid color-mix(in srgb, var(--orbc) 70%, transparent);
+    box-shadow: 0 0 26px color-mix(in srgb, var(--orbc) 28%, transparent), inset 0 0 30px color-mix(in srgb, var(--orbc) 14%, transparent), inset 0 -14px 26px rgba(0,0,0,0.55), inset 0 2px 2px rgba(255,255,255,0.18);
+    backdrop-filter: blur(10px);
+    transition: border-color 0.6s, box-shadow 0.6s;
+  }
+  .conv-orb.buy { --orbc: #00F5A0; } .conv-orb.sell { --orbc: #FF3366; } .conv-orb.wait { --orbc: #00E5FF; } .conv-orb.news { --orbc: #FBBF24; }
+  .conv-orb::before { content: ''; position: absolute; left: 16%; top: 9%; width: 40%; height: 22%; border-radius: 50%;
+    border-top: 3px solid rgba(255,255,255,0.55); transform: rotate(-28deg); filter: blur(0.4px); pointer-events: none; }
+  .conv-orb::after { content: ''; position: absolute; left: 24%; right: 24%; bottom: 7%; height: 12%; border-radius: 50%;
+    background: radial-gradient(ellipse at center, color-mix(in srgb, var(--orbc) 45%, transparent), transparent 70%); pointer-events: none; }
+  .orb-arc { position: absolute; inset: 3%; width: 94%; height: 94%; pointer-events: none; }
+  #orbProg { transition: stroke-dashoffset 0.6s ease, stroke 0.6s; filter: drop-shadow(0 0 4px currentColor); }
+  .orb-label { font-size: 10px; font-weight: 700; letter-spacing: 0.24em; color: #B8C6D9; }
+  .orb-pct { font-family: 'JetBrains Mono', monospace; font-size: clamp(30px, 3vw, 42px); font-weight: 700; line-height: 1; letter-spacing: -0.02em; }
+  .orb-pct.buy { color: var(--buy); text-shadow: 0 0 20px rgba(0,245,160,0.5); }
+  .orb-pct.sell { color: var(--sell); text-shadow: 0 0 20px rgba(255,51,102,0.5); }
+  .orb-pct.wait { color: var(--ice); text-shadow: 0 0 18px rgba(0,229,255,0.4); }
+  .orb-pct.news { color: var(--amber); }
+  .orb-bias { font-size: 10px; font-weight: 700; letter-spacing: 0.1em; white-space: nowrap; }
+  .orb-bias.buy { color: var(--buy); } .orb-bias.sell { color: var(--sell); } .orb-bias.wait { color: #9FB3C8; } .orb-bias.news { color: var(--amber); }
+  .orb-probs { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #CBD5E1; display: flex; gap: 6px; white-space: nowrap; }
+  .orb-probs .sep { color: #475569; } .orb-probs b { font-weight: 700; }
+  .orb-thr { font-family: 'JetBrains Mono', monospace; font-size: 9px; letter-spacing: 0.08em; color: var(--gold); }
+  .conv-pill { width: 100%; max-width: 208px; padding: 7px 8px; border-radius: 18px; text-align: center; display: flex; flex-direction: column; gap: 3px; white-space: nowrap;
+    background: rgba(10, 16, 28, 0.62); border: 1px solid rgba(56,189,248,0.22); box-shadow: inset 0 1px 0 rgba(255,255,255,0.08), 0 8px 24px rgba(0,0,0,0.4); backdrop-filter: blur(10px); }
+  .conv-pill .basket-line { justify-content: center; gap: 8px; font-size: 10.5px; }
+  .conv-pill .spec-line { font-size: 10.5px; text-align: center; }
+
+  /* ---- BUY / SELL crystal glass orbs ---- */
+  .decision-col { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; min-height: 0; }
+  .sig-orb-wrap { animation: orbBob 5.4s ease-in-out infinite; }
+  .sig-orb-wrap.w2 { animation-delay: -2.7s; }
+  .sig-orb {
+    --oc: #00F5A0;
+    position: relative; width: clamp(118px, 11vw, 146px); aspect-ratio: 1 / 1; border-radius: 50%;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+    overflow: hidden;
+    background:
+      radial-gradient(circle at 32% 24%, rgba(255,255,255,0.20), rgba(255,255,255,0.03) 26%, transparent 44%),
+      radial-gradient(circle at 50% 62%, color-mix(in srgb, var(--oc) 16%, rgba(6,10,18,0.7)), rgba(3, 6, 12, 0.92) 80%);
+    border: 1.5px solid color-mix(in srgb, var(--oc) 55%, transparent);
+    box-shadow: 0 0 20px color-mix(in srgb, var(--oc) 20%, transparent), inset 0 0 26px color-mix(in srgb, var(--oc) 16%, transparent), inset 0 -14px 24px rgba(0,0,0,0.55), inset 0 2px 2px rgba(255,255,255,0.22);
+    transition: box-shadow 0.5s, border-color 0.5s, background 0.5s;
+  }
+  .sig-orb.sell { --oc: #FF3B6B; }
+  .sig-orb::before { content: ''; position: absolute; left: 15%; top: 8%; width: 42%; height: 22%; border-radius: 50%;
+    border-top: 3px solid rgba(255,255,255,0.6); transform: rotate(-28deg); pointer-events: none; background: none; }
+  .sig-orb::after { content: ''; position: absolute; left: 22%; right: 22%; bottom: 6%; height: 13%; border-radius: 50%;
+    background: radial-gradient(ellipse at center, color-mix(in srgb, var(--oc) 55%, transparent), transparent 72%); pointer-events: none; box-shadow: none; }
+  .sig-orb .dl { font-size: clamp(22px, 2.1vw, 30px); font-weight: 800; letter-spacing: 0.08em; line-height: 1; color: #F1F7FF; text-shadow: 0 0 12px color-mix(in srgb, var(--oc) 55%, transparent); position: relative; z-index: 3; }
+  .sig-orb .ds { font-size: 10px; font-weight: 700; letter-spacing: 0.22em; color: color-mix(in srgb, var(--oc) 70%, #CBD5E1); position: relative; z-index: 3; }
+  .sig-orb .da { font-size: clamp(20px, 1.9vw, 28px); line-height: 1; font-weight: 900; color: var(--oc); text-shadow: 0 0 12px color-mix(in srgb, var(--oc) 80%, transparent); -webkit-text-stroke: 1px currentColor; margin-top: 1px; position: relative; z-index: 3; }
+  .sig-orb.lean, .sig-orb.active {
+    border-color: color-mix(in srgb, var(--oc) 95%, white 5%);
+    background:
+      radial-gradient(circle at 32% 24%, rgba(255,255,255,0.26), rgba(255,255,255,0.03) 26%, transparent 44%),
+      radial-gradient(circle at 50% 58%, color-mix(in srgb, var(--oc) 42%, rgba(6,10,18,0.5)), color-mix(in srgb, var(--oc) 12%, rgba(3,6,12,0.92)) 82%);
+    animation: orbGlow 2.2s ease-in-out infinite;
+  }
+  .sig-orb.active { animation-duration: 1.2s; }
+  .sig-orb.lean .dl, .sig-orb.active .dl { color: #FFFFFF; text-shadow: 0 0 16px var(--oc), 0 0 4px rgba(255,255,255,0.6); }
+  .sig-orb.lean .da, .sig-orb.active .da { color: #FFFFFF; text-shadow: 0 0 18px var(--oc); }
+  @keyframes orbGlow {
+    0%, 100% { box-shadow: 0 0 22px color-mix(in srgb, var(--oc) 40%, transparent), inset 0 0 28px color-mix(in srgb, var(--oc) 28%, transparent), inset 0 -14px 24px rgba(0,0,0,0.5), inset 0 2px 2px rgba(255,255,255,0.25); }
+    50% { box-shadow: 0 0 44px color-mix(in srgb, var(--oc) 75%, transparent), inset 0 0 44px color-mix(in srgb, var(--oc) 48%, transparent), inset 0 -14px 24px rgba(0,0,0,0.45), inset 0 2px 2px rgba(255,255,255,0.3); }
+  }
+  .votes-pill { height: 32px; padding: 0 18px; border-radius: 999px; width: auto; }
+  /* nudge conviction orb inward */
+  .conviction-col { padding-left: 12px; }
+  .auto-btn.view-only { cursor: default !important; }
+  .auto-btn.view-only:hover { filter: none; }
+  .auto-btn.view-only .lock-ico { font-size: 10px; opacity: 0.75; margin-right: 1px; filter: grayscale(0.4); }
+</style>
+</head>
+<body>
+<div class="aura" id="aura"></div>
+<div class="app">
+  <header class="top">
+    <div class="brand">
+      <svg class="logo" viewBox="0 0 64 64">
+        <defs><linearGradient id="gg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFF4C7"/><stop offset="0.5" stop-color="#F5D061"/><stop offset="1" stop-color="#B8860B"/></linearGradient></defs>
+        <path d="M32 4 L58 24 L32 60 L6 24 Z" fill="none" stroke="url(#gg)" stroke-width="4" stroke-linejoin="round"/>
+        <path d="M20 24 L32 14 L44 24 L32 48 Z" fill="url(#gg)" opacity="0.9"/>
+        <path d="M6 24 H58" stroke="url(#gg)" stroke-width="2.5"/>
+      </svg>
+      <div>
+        <div class="brand-name">JIEgi<span class="dot">•</span><span class="sym">XAUUSD</span></div>
+        <div class="brand-sub" id="acctSub">DEMO 6760102 • F3 $8.00 ENGINE</div>
+      </div>
+    </div>
+    <div class="center-pills">
+      <div class="pill" id="livePill"><span class="live-dot" id="liveDot"></span><span id="liveTxt">LIVE</span></div>
+      <div class="pill tf-group" id="tfGroup">
+        <button class="tf-btn" data-tf="M1">M1</button>
+        <button class="tf-btn active" data-tf="M5">M5</button>
+        <button class="tf-btn" data-tf="M15">M15</button>
+      </div>
+      <div class="pill news-pill clear" id="newsPill" title="Major USD news blackout filter"><span class="nd"></span><span id="newsTxt">NEWS: CLEAR</span></div>
+      <button class="auto-btn view-only" id="autoBtn" aria-readonly="true" tabindex="-1" title="VIEW-ONLY • status only, locked | 0.02 lot x 2 layers | Magic 383838 | SL -$30 / TP +$30"><span class="lock-ico" aria-hidden="true">🔒</span><span class="led"></span><span id="autoBtnText">AUTO ENTRY: OFF</span></button>
+    </div>
+    <div class="glass balance-card">
+      <div>
+        <div class="bal-label">BALANCE</div>
+        <div class="bal-value" id="balValue">$—<span class="bal-arrow" id="balArrow"></span></div>
+      </div>
+      <svg id="spark" viewBox="0 0 110 40" preserveAspectRatio="none"></svg>
+    </div>
+  </header>
+
+  <section class="middle">
+    <div class="conviction-col">
+      <div class="conv-orb-wrap">
+        <div class="conv-orb wait" id="convOrb">
+          <svg class="orb-arc" viewBox="0 0 200 200">
+            <circle cx="100" cy="100" r="90" fill="none" stroke="rgba(148,163,184,0.14)" stroke-width="4"/>
+            <circle id="orbProg" cx="100" cy="100" r="90" fill="none" stroke="#00E5FF" stroke-width="4" stroke-linecap="round" stroke-dasharray="565.5" stroke-dashoffset="565.5" transform="rotate(-90 100 100)"/>
+            <line id="orbThr" x1="100" y1="4" x2="100" y2="17" stroke="#F5D061" stroke-width="2.5" transform="rotate(189.6 100 100)"/>
+          </svg>
+          <div class="orb-label">CONVICTION</div>
+          <div class="orb-pct wait" id="convPct">--%</div>
+          <div class="orb-bias wait" id="convBias">STANDBY</div>
+          <div class="orb-probs"><span class="g">B <b id="pBuy">--</b></span><span class="sep">|</span><span class="r">S <b id="pSell">--</b></span></div>
+          <div class="orb-thr" id="thrLbl">F3 THR 52.7%</div>
+        </div>
+      </div>
+      <div class="conv-pill">
+        <div class="spec-line" id="specLine"><b>0.02×2</b> • 15p • SL -$30 / TP +$30</div>
+        <div class="basket-line"><span id="basketInfo">BASKET 0/2</span><span class="pnl" id="basketPnl">$0.00</span></div>
+      </div>
+      <div id="segBar" style="display:none"></div>
+      <div id="convSub" style="display:none"></div>
+    </div>
+
+    <div class="radar-card">
+      <div class="radar-wrap" id="radarWrap">
+        <canvas id="radarCanvas"></canvas>
+        <div class="radar-tip" id="radarTip"></div>
+      </div>
+      <div class="radar-caption">
+        <div class="c1">38-INDICATOR FREE-FLOATING QUANTUM FIELD</div>
+        <div class="c2">XAUUSD • GOLD • F3 $8.00 ENGINE</div>
+      </div>
+    </div>
+
+    <div class="decision-col">
+      <div class="sig-orb-wrap w1"><div class="dbtn sig-orb buy" id="btnBuy"><div class="dl">BUY</div><div class="ds" id="buySub">STANDBY</div><div class="da">↑</div></div></div>
+      <div class="sig-orb-wrap w2"><div class="dbtn sig-orb sell" id="btnSell"><div class="dl">SELL</div><div class="ds" id="sellSub">STANDBY</div><div class="da">↓</div></div></div>
+      <button class="votes-btn votes-pill" id="inspectBtn">38 VOTES &amp; LOG</button>
+    </div>
+  </section>
+
+  <section class="bottom">
+    <div class="glass chart-card" id="chartCard">
+      <div class="chart-head">
+        <div class="ch-left">
+          <span class="ch-sym">XAUUSD</span>
+          <span class="ch-live"><span class="live-dot" id="chartDot"></span><span id="chartLiveTxt">LIVE</span></span>
+          <span class="ch-price" id="chPrice">----.--</span>
+          <span class="ch-meta" id="chMeta">ASK ----.-- • SPR --</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px;">
+          <span class="ch-meta" id="mytClock">--:--:-- MYT</span>
+          <span class="ch-badge" id="entryBadge">STANDBY</span>
+        </div>
+      </div>
+      <div class="chart-body"><div id="chartContainer"></div></div>
+      <div class="chart-foot"><span id="chartTfLabel">TIMEFRAME: M5</span><span>DATA: HEADWAY MT5 • DEMO 6760102</span></div>
+    </div>
+
+    <div class="glass stream-card">
+      <div class="stream-head">
+        <div class="card-title">LIVE EVENT STREAM</div>
+        <div class="rt"><span class="live-dot"></span>REAL-TIME</div>
+      </div>
+      <div class="stream-body" id="streamBody"></div>
+      <div class="stream-foot" id="streamFoot">// SYSTEM MONITORING 38 INDICATORS • AI CORE ACTIVE</div>
+    </div>
+  </section>
+</div>
+
+<div class="backdrop" id="backdrop"></div>
+<div class="glass modal" id="modal">
+  <div class="modal-head">
+    <div class="card-title" id="modalTitle">38-INDICATOR VOTES</div>
+    <button class="modal-close" id="modalClose">✕</button>
+  </div>
+  <div class="modal-body"><div class="vote-grid" id="voteGrid"></div></div>
+  <div class="modal-actions"><button class="btn-danger" id="closeBasketBtn">CLOSE BASKET (383838)</button></div>
+</div>
+
+<script>
+(function () {
+  'use strict';
+  var latestState = null;
+  var COL = { buy: '#00F5A0', sell: '#FF3366', ice: '#9BE8FF', cyan: '#00E5FF', gold: '#F5D061', amber: '#FBBF24' };
+
+  function hexA(hex, a) {
+    var h = hex.replace('#', '');
+    var r = parseInt(h.substring(0, 2), 16), g = parseInt(h.substring(2, 4), 16), b = parseInt(h.substring(4, 6), 16);
+    return 'rgba(' + r + ',' + g + ',' + b + ',' + a + ')';
+  }
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+
+  // ---------------- segmented bar ----------------
+  var segBar = document.getElementById('segBar');
+  for (var si = 0; si < 20; si++) { var d = document.createElement('div'); d.className = 'seg'; segBar.appendChild(d); }
+
+  // ---------------- chart ----------------
+  var chartEl = document.getElementById('chartContainer');
+  var chart = LightweightCharts.createChart(chartEl, {
+    layout: { attributionLogo: false,  background: { type: 'solid', color: 'rgba(0,0,0,0)' }, textColor: '#7C8BA1', fontFamily: 'JetBrains Mono, monospace', fontSize: 11 },
+    grid: { vertLines: { color: 'rgba(56,189,248,0.06)' }, horzLines: { color: 'rgba(56,189,248,0.06)' } },
+    rightPriceScale: { borderColor: 'rgba(56,189,248,0.15)' },
+    timeScale: { borderColor: 'rgba(56,189,248,0.15)', timeVisible: true, secondsVisible: false, rightOffset: 4 },
+    crosshair: { mode: 0 },
+    handleScroll: true, handleScale: true
+  });
+  var candleSeries = chart.addCandlestickSeries({
+    upColor: '#00F5A0', downColor: '#FF3366', borderUpColor: '#00F5A0', borderDownColor: '#FF3366', wickUpColor: '#00F5A0', wickDownColor: '#FF3366',
+    priceLineColor: 'rgba(0,229,255,0.6)'
+  });
+  var priceLines = [];
+  function resizeChart() { chart.applyOptions({ width: chartEl.clientWidth, height: chartEl.clientHeight }); }
+  window.addEventListener('resize', resizeChart);
+  setTimeout(resizeChart, 50);
+
+  function updateChart(data) {
+    var candles = data.candles || [];
+    if (!candles.length) return;
+    candleSeries.setData(candles.map(function (c) { return { time: c.time, open: c.open, high: c.high, low: c.low, close: c.close }; }));
+    for (var i = 0; i < priceLines.length; i++) { try { candleSeries.removePriceLine(priceLines[i]); } catch (e) {} }
+    priceLines = [];
+    var sig = data.decision ? data.decision.signal : 'WAIT';
+    var lastBar = candles[candles.length - 1];
+    if (sig === 'BUY') candleSeries.setMarkers([{ time: lastBar.time, position: 'belowBar', color: COL.buy, shape: 'arrowUp', text: 'F3 • BUY' }]);
+    else if (sig === 'SELL') candleSeries.setMarkers([{ time: lastBar.time, position: 'aboveBar', color: COL.sell, shape: 'arrowDown', text: 'F3 • SELL' }]);
+    else candleSeries.setMarkers([]);
+    var pos = (data.basket && data.basket.positions) ? data.basket.positions : [];
+    if (pos.length > 0) {
+      var p0 = pos[0];
+      priceLines.push(candleSeries.createPriceLine({ price: p0.price_open, color: COL.cyan, lineWidth: 1, lineStyle: 2, axisLabelVisible: true, title: 'ENTRY ' + p0.type }));
+      if (p0.tp > 0) priceLines.push(candleSeries.createPriceLine({ price: p0.tp, color: COL.buy, lineWidth: 1, lineStyle: 1, axisLabelVisible: true, title: 'TP +$30' }));
+      if (p0.sl > 0) priceLines.push(candleSeries.createPriceLine({ price: p0.sl, color: COL.sell, lineWidth: 1, lineStyle: 1, axisLabelVisible: true, title: 'SL -$30' }));
+    }
+  }
+
+  // ---------------- radar wheel ----------------
+  var radarWrap = document.getElementById('radarWrap');
+  var canvas = document.getElementById('radarCanvas');
+  var ctx = canvas.getContext('2d');
+  var tip = document.getElementById('radarTip');
+  var nodePos = [];
+  var hoverIdx = -1;
+  var fireStart = -100;
+  var prevSig = 'WAIT';
+  var sparks = [];
+
+  function nodeColor(n) {
+    if (!n) return COL.ice;
+    if (n.kind === 'filter') return COL.gold;
+    if (n.vote > 0) return COL.buy;
+    if (n.vote < 0) return COL.sell;
+    return COL.ice;
+  }
+
+  function drawRobot(cx, cy, R, t, sig, fire, breath) {
+    breath = breath == null ? 0.5 : breath;
+    var eye = sig === 'BUY' ? COL.buy : (sig === 'SELL' ? COL.sell : COL.cyan);
+    var s = R / 50; // design units
+    ctx.save();
+    ctx.translate(cx, cy - 4 * s);
+    var bScale = 1 + 0.035 * breath;
+    ctx.scale(s * bScale, s * bScale);
+    var blinkPhase = (t * 0.45) % 1;
+    var blink = blinkPhase > 0.96 ? 0.15 : 1;
+    var pulse = 0.6 + 0.55 * breath + fire * 0.6;
+
+    // antenna
+    ctx.strokeStyle = 'rgba(220, 250, 255, 0.9)'; ctx.lineWidth = 1.6;
+    ctx.beginPath(); ctx.moveTo(0, -25); ctx.lineTo(0, -33); ctx.stroke();
+    ctx.fillStyle = eye; ctx.shadowColor = eye; ctx.shadowBlur = 12 * pulse;
+    ctx.beginPath(); ctx.arc(0, -35.5, 2.6, 0, Math.PI * 2); ctx.fill();
+
+    // ears
+    ctx.shadowBlur = 6; ctx.shadowColor = COL.cyan;
+    ctx.fillStyle = 'rgba(12, 30, 46, 0.95)'; ctx.strokeStyle = 'rgba(160, 240, 255, 0.85)';
+    [[-27, -6], [23, -6]].forEach(function (p) { ctx.beginPath(); ctx.roundRect(p[0], p[1], 4, 12, 2); ctx.fill(); ctx.stroke(); });
+
+    // head
+    var hg = ctx.createLinearGradient(0, -26, 0, 24);
+    hg.addColorStop(0, 'rgba(30, 58, 82, 0.98)'); hg.addColorStop(1, 'rgba(6, 16, 28, 0.98)');
+    ctx.fillStyle = hg; ctx.strokeStyle = 'rgba(190, 245, 255, 0.95)'; ctx.lineWidth = 1.8;
+    ctx.shadowColor = COL.cyan; ctx.shadowBlur = 14 + fire * 16;
+    ctx.beginPath(); ctx.roundRect(-24, -25, 48, 46, 13); ctx.fill(); ctx.stroke();
+
+    // visor
+    ctx.shadowBlur = 0;
+    var vg = ctx.createLinearGradient(0, -14, 0, 6);
+    vg.addColorStop(0, 'rgba(0, 8, 16, 0.98)'); vg.addColorStop(1, 'rgba(2, 20, 32, 0.98)');
+    ctx.fillStyle = vg; ctx.strokeStyle = hexA(eye, 0.55); ctx.lineWidth = 1.2;
+    ctx.beginPath(); ctx.roundRect(-18, -15, 36, 21, 8); ctx.fill(); ctx.stroke();
+
+    // eyes
+    ctx.fillStyle = eye; ctx.shadowColor = eye; ctx.shadowBlur = 14 * pulse;
+    [-8.5, 8.5].forEach(function (ex) {
+      ctx.beginPath(); ctx.ellipse(ex, -4.5, 3.6, 4.6 * blink, 0, 0, Math.PI * 2); ctx.fill();
+    });
+    ctx.shadowBlur = 0;
+    if (blink > 0.5) {
+      ctx.fillStyle = 'rgba(255,255,255,0.9)';
+      [-9.6, 7.4].forEach(function (ex) { ctx.beginPath(); ctx.arc(ex, -6.2, 1.1, 0, Math.PI * 2); ctx.fill(); });
+    }
+    // mouth grille
+    ctx.strokeStyle = hexA(eye, 0.7); ctx.lineWidth = 1.3;
+    for (var m = -2; m <= 2; m++) { ctx.beginPath(); ctx.moveTo(m * 4, 11); ctx.lineTo(m * 4, 15); ctx.stroke(); }
+    ctx.restore();
+  }
+
+  // holographic cybernetic android head for the AI CORE
+  var robotImg = new Image();
+  var robotReady = false;
+  robotImg.onload = function () { robotReady = true; };
+  robotImg.src = '/static/robot_core.jpg';
+  function drawRobotImage(cx, cy, coreR, sig, fire, breath, thump) {
+    var pulse = 1.0 + 0.045 * Math.min(1, 0.6 * breath + 0.6 * thump + fire * 0.5);
+    var size = coreR * 1.92 * pulse;            // slightly enlarged, dramatic
+    var tint = sig === 'BUY' ? COL.buy : (sig === 'SELL' ? COL.sell : COL.cyan);
+    ctx.save();
+    ctx.beginPath(); ctx.arc(cx, cy, coreR * 0.965, 0, Math.PI * 2); ctx.clip();
+    ctx.fillStyle = '#04070D'; ctx.fillRect(cx - coreR, cy - coreR, coreR * 2, coreR * 2);
+    if (robotReady) {
+      ctx.globalCompositeOperation = 'screen';
+      ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high';
+      // source crop: head spans roughly x 22%-78%, y 8%-88% of the 1024 image
+      var iw = robotImg.naturalWidth, ih = robotImg.naturalHeight;
+      ctx.drawImage(robotImg, iw * 0.17, ih * 0.06, iw * 0.66, ih * 0.86, cx - size / 2, cy - size * 0.50, size, size * (0.86 / 0.66));
+      if (sig === 'BUY' || sig === 'SELL') {
+        ctx.globalCompositeOperation = 'lighter';
+        var tg = ctx.createRadialGradient(cx, cy - coreR * 0.05, coreR * 0.1, cx, cy, coreR);
+        tg.addColorStop(0, hexA(tint, 0.22 + 0.15 * breath)); tg.addColorStop(1, hexA(tint, 0));
+        ctx.fillStyle = tg; ctx.fillRect(cx - coreR, cy - coreR, coreR * 2, coreR * 2);
+      }
+    }
+    // inner rim shading for depth
+    var rim = ctx.createRadialGradient(cx, cy, coreR * 0.72, cx, cy, coreR * 0.97);
+    rim.addColorStop(0, 'rgba(4,7,13,0)'); rim.addColorStop(1, 'rgba(4,7,13,0.85)');
+    ctx.globalCompositeOperation = 'source-over';
+    ctx.fillStyle = rim; ctx.fillRect(cx - coreR, cy - coreR, coreR * 2, coreR * 2);
+    ctx.restore();
+  }
+
+  function renderRadar(ts) {
+    var t = ts / 1000;
+    var w = radarWrap.clientWidth, h = radarWrap.clientHeight;
+    if (w < 10 || h < 10) { requestAnimationFrame(renderRadar); return; }
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    if (canvas.width !== Math.round(w * dpr) || canvas.height !== Math.round(h * dpr)) { canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr); }
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, w, h);
+
+    var dt = Math.min(0.05, Math.max(0.001, t - (renderRadar.lastT || t)));
+    renderRadar.lastT = t;
+
+    var data = latestState || {};
+    var nodes = data.indicators || [];
+    var sig = data.decision ? data.decision.signal : 'WAIT';
+    if (sig !== prevSig) { if (sig === 'BUY' || sig === 'SELL') fireStart = t; prevSig = sig; }
+    var fireAge = t - fireStart;
+    var fire = fireAge < 2.2 ? Math.max(0, 1 - fireAge / 2.2) : 0;
+    var sigCol = sig === 'BUY' ? COL.buy : (sig === 'SELL' ? COL.sell : COL.cyan);
+
+    var cx = w / 2, cy = h / 2;
+    var coreR = Math.max(30, Math.min(w, h) * 0.15);
+
+    var pBuy = Number(data.f3_p_buy != null ? data.f3_p_buy : 0.5), pSell = Number(data.f3_p_sell != null ? data.f3_p_sell : 0.5);
+    var leadP = Math.max(pBuy, pSell);
+    var newsBlk = !!(data.news_filter && data.news_filter.blocked);
+    var energetic = (leadP > 0.5 && !newsBlk) || sig === 'BUY' || sig === 'SELL';
+    var dominant = leadP > 0.5 && !newsBlk ? (pBuy >= pSell ? 1 : -1) : 0;
+    var period = energetic ? 1.0 : 1.6;
+    var waveCol = COL.cyan;
+    if (leadP > 0.5 && !newsBlk) waveCol = pBuy >= pSell ? COL.buy : COL.sell;
+    if (sig === 'BUY') waveCol = COL.buy; else if (sig === 'SELL') waveCol = COL.sell;
+    var NW = 3, waveProg = [];
+    for (var wi = 0; wi < NW; wi++) waveProg.push(((t / period) + wi / NW) % 1);
+    var breath = 0.5 + 0.5 * Math.sin(t * 3.5);
+    var hb = (t / period) % 1;
+    var thump = Math.exp(-Math.pow((hb - 0.04) / 0.05, 2)) + 0.6 * Math.exp(-Math.pow((hb - 0.20) / 0.06, 2));
+
+    // soft ambient glow behind AI CORE (open void, no rings)
+    var bg = ctx.createRadialGradient(cx, cy, coreR * 0.4, cx, cy, Math.max(w, h) * 0.55);
+    bg.addColorStop(0, hexA(sigCol, 0.09 + fire * 0.10)); bg.addColorStop(1, 'rgba(0,0,0,0)');
+    ctx.fillStyle = bg; ctx.fillRect(0, 0, w, h);
+
+    // expanding circular sonar heartbeat rings radiating into the open void
+    ctx.save();
+    ctx.globalCompositeOperation = 'lighter';
+    var maxR = Math.hypot(w, h) * 0.55;
+    waveProg.forEach(function (pr) {
+      var rr = coreR * 1.05 + pr * (maxR - coreR * 1.05);
+      var fade = Math.pow(1 - pr, 1.3) * Math.min(1, pr * 8);
+      ctx.strokeStyle = hexA(waveCol, 0.07 * fade); ctx.lineWidth = 9 * (1 - pr * 0.5);
+      ctx.beginPath(); ctx.arc(cx, cy, rr, 0, Math.PI * 2); ctx.stroke();
+      ctx.strokeStyle = hexA(waveCol, 0.55 * fade); ctx.lineWidth = 1.6;
+      ctx.shadowColor = waveCol; ctx.shadowBlur = 14;
+      ctx.beginPath(); ctx.arc(cx, cy, rr, 0, Math.PI * 2); ctx.stroke();
+      ctx.shadowBlur = 0;
+    });
+    ctx.restore();
+
+    // ---------------- bubble physics ----------------
+    var bubbles = renderRadar.bubbles || (renderRadar.bubbles = []);
+    var N = Math.max(nodes.length, 38);
+    var padX = 8, topPad = 6, botPad = 6;
+    var excl = Math.max(92, coreR * 1.14 + 26);
+    while (bubbles.length < N) {
+      var k = bubbles.length;
+      var ang = Math.random() * Math.PI * 2, rad = excl + 20 + Math.random() * Math.max(40, Math.min(w, h) * 0.4);
+      bubbles.push({
+        x: cx + Math.cos(ang) * rad * 1.4, y: cy + Math.sin(ang) * rad,
+        vx: (Math.random() - 0.5) * 22, vy: (Math.random() - 0.5) * 22,
+        r: 16 + ((k * 7) % 8), ph: Math.random() * Math.PI * 2, scale: 1, lastVote: null, flipT: -100
+      });
+    }
+    for (var i = 0; i < N; i++) {
+      var b = bubbles[i];
+      var n = nodes[i];
+      b.n = n;
+      var vote = n ? (n.kind === 'filter' ? 0 : n.vote) : 0;
+      if (b.lastVote !== null && b.lastVote !== vote) b.flipT = t;
+      b.vx += Math.cos(t * 0.35 + b.ph) * 6 * dt;
+      b.vy += Math.sin(t * 0.27 + b.ph * 1.3) * 6 * dt;
+      var hov = i === hoverIdx;
+      var sp = Math.hypot(b.vx, b.vy);
+      var maxSp = hov ? 6 : 20, minSp = hov ? 0 : 7;
+      if (sp > maxSp) { b.vx *= maxSp / sp; b.vy *= maxSp / sp; }
+      if (sp < minSp && sp > 0.001) { b.vx *= 1 + 0.8 * dt; b.vy *= 1 + 0.8 * dt; }
+      if (sp < 0.001) { b.vx = 8; b.vy = 5; }
+      b.x += b.vx * dt; b.y += b.vy * dt;
+      b.scale += ((hov ? 1.18 : 1) - b.scale) * Math.min(1, dt * 8);
+    }
+    for (var it = 0; it < 3; it++) {
+      for (var i = 0; i < N; i++) {
+        var b = bubbles[i], rb = b.r * b.scale;
+        for (var j = i + 1; j < N; j++) {
+          var o = bubbles[j], ro = o.r * o.scale;
+          var dx = o.x - b.x, dy = o.y - b.y;
+          var d = Math.hypot(dx, dy) || 0.001;
+          var minD = rb + ro + 5;
+          if (d < minD) {
+            var push = (minD - d) * 0.5, ux = dx / d, uy = dy / d;
+            b.x -= ux * push; b.y -= uy * push; o.x += ux * push; o.y += uy * push;
+            var rvx = o.vx - b.vx, rvy = o.vy - b.vy;
+            var vn = rvx * ux + rvy * uy;
+            if (vn < 0) { b.vx += vn * ux * 0.5; b.vy += vn * uy * 0.5; o.vx -= vn * ux * 0.5; o.vy -= vn * uy * 0.5; }
+          }
+        }
+        var ddx = b.x - cx, ddy = b.y - cy;
+        var dc = Math.hypot(ddx, ddy) || 0.001;
+        var minC = excl + rb;
+        if (dc < minC) {
+          var px = ddx / dc, pyy = ddy / dc;
+          b.x = cx + px * minC; b.y = cy + pyy * minC;
+          var vdot = b.vx * px + b.vy * pyy;
+          if (vdot < 0) { b.vx -= 1.6 * vdot * px; b.vy -= 1.6 * vdot * pyy; }
+          b.vx += -pyy * 4 * dt * 10; b.vy += px * 4 * dt * 10;
+        }
+        if (b.x < padX + rb) { b.x = padX + rb; b.vx = Math.abs(b.vx) * 0.9 + 1; }
+        if (b.x > w - padX - rb) { b.x = w - padX - rb; b.vx = -Math.abs(b.vx) * 0.9 - 1; }
+        if (b.y < topPad + rb) { b.y = topPad + rb; b.vy = Math.abs(b.vy) * 0.9 + 1; }
+        if (b.y > h - botPad - rb) { b.y = h - botPad - rb; b.vy = -Math.abs(b.vy) * 0.9 - 1; }
+      }
+    }
+    for (var i2 = 0; i2 < N; i2++) { var bb = bubbles[i2]; bb.x = Math.max(bb.r, Math.min(w - bb.r, bb.x)); bb.y = Math.max(bb.r, Math.min(h - bb.r, bb.y)); }
+    window.__bubbles = bubbles;
+
+    function bubbleColor(n) {
+      if (!n) return '#F5C542';
+      if (n.kind === 'filter') return COL.gold;
+      if (n.vote > 0) return '#00F5A0';
+      if (n.vote < 0) return '#FF3B6B';
+      return '#F5C542';
+    }
+
+    // ---- live data transmission: bubbles -> AI CORE (comet packets) ----
+    var sparks = renderRadar.sparks || (renderRadar.sparks = []);
+    var order = [];
+    for (var i = 0; i < N; i++) order.push([Math.hypot(bubbles[i].x - cx, bubbles[i].y - cy), i]);
+    order.sort(function (p, q) { return p[0] - q[0]; });
+    var tethered = {};
+    order.forEach(function (p, rank) { if (p[0] <= 250 || rank < 16) tethered[p[1]] = true; });
+    var pktCount = 0;
+    ctx.save();
+    ctx.globalCompositeOperation = 'lighter';
+    for (var i = 0; i < N; i++) {
+      var b = bubbles[i];
+      var dc2 = Math.hypot(b.x - cx, b.y - cy);
+      var flipAge = t - b.flipT;
+      var flipped = flipAge < 2.5;
+      if (!tethered[i] && !flipped) continue;
+      var col = bubbleColor(b.n);
+      var baseFade = Math.max(0.16, Math.min(0.5, 1 - (dc2 - coreR) / 420));
+      if (flipped) baseFade = 0.7;
+      var ang2 = Math.atan2(b.y - cy, b.x - cx);
+      var sx = cx + Math.cos(ang2) * coreR * 1.04, sy = cy + Math.sin(ang2) * coreR * 1.04;   // core ring
+      var ex = b.x - Math.cos(ang2) * b.r * 0.95, ey = b.y - Math.sin(ang2) * b.r * 0.95;     // bubble edge
+      var g = ctx.createLinearGradient(sx, sy, ex, ey);
+      g.addColorStop(0, hexA(col, baseFade)); g.addColorStop(1, hexA(col, baseFade * 0.45));
+      ctx.strokeStyle = g; ctx.lineWidth = flipped ? 1.2 : 0.8;
+      ctx.beginPath(); ctx.moveTo(sx, sy); ctx.lineTo(ex, ey); ctx.stroke();
+
+      // comet packets travelling from bubble (u=0) into AI CORE (u=1)
+      var speed = energetic ? 0.62 : 0.46;
+      for (var pk = 0; pk < 2; pk++) {
+        var prev = ((t - dt) * speed + i * 0.173 + pk * 0.5 + b.ph * 0.1) % 1;
+        var u = (t * speed + i * 0.173 + pk * 0.5 + b.ph * 0.1) % 1;
+        if (u < prev) sparks.push({ a: ang2, t0: t, col: col });   // arrived at core
+        pktCount++;
+        var hx = ex + (sx - ex) * u, hy = ey + (sy - ey) * u;
+        var tailU = Math.max(0, u - 0.13);
+        var tx0 = ex + (sx - ex) * tailU, ty0 = ey + (sy - ey) * tailU;
+        var tg = ctx.createLinearGradient(tx0, ty0, hx, hy);
+        tg.addColorStop(0, hexA(col, 0)); tg.addColorStop(1, hexA(col, 0.85));
+        ctx.strokeStyle = tg; ctx.lineWidth = 2.2; ctx.lineCap = 'round';
+        ctx.beginPath(); ctx.moveTo(tx0, ty0); ctx.lineTo(hx, hy); ctx.stroke();
+        var hg = ctx.createRadialGradient(hx, hy, 0, hx, hy, 6);
+        hg.addColorStop(0, 'rgba(255,255,255,0.95)'); hg.addColorStop(0.35, hexA(col, 0.85)); hg.addColorStop(1, hexA(col, 0));
+        ctx.fillStyle = hg; ctx.beginPath(); ctx.arc(hx, hy, 6, 0, Math.PI * 2); ctx.fill();
+      }
+
+      // occasional subtle outbound ripple when flipped or conviction > 50%
+      if (flipped || energetic) {
+        var ou = ((t * 0.38) + i * 0.311) % 1;
+        if (flipped || (i % 3) === 0) {
+          var ox = sx + (ex - sx) * ou, oy = sy + (ey - sy) * ou;
+          ctx.fillStyle = hexA(col, 0.55 * (1 - ou));
+          ctx.beginPath(); ctx.arc(ox, oy, 2.2, 0, Math.PI * 2); ctx.fill();
+        }
+      }
+    }
+    // micro-sparks / arc ripples where packets hit the AI CORE ring
+    renderRadar.sparks = sparks.filter(function (sp) { return t - sp.t0 < 0.55; });
+    renderRadar.sparks.forEach(function (sp) {
+      var age = (t - sp.t0) / 0.55;
+      var px0 = cx + Math.cos(sp.a) * coreR * 1.04, py0 = cy + Math.sin(sp.a) * coreR * 1.04;
+      var rr = 3 + age * 13;
+      ctx.strokeStyle = hexA(sp.col, 0.8 * (1 - age)); ctx.lineWidth = 1.4;
+      ctx.beginPath(); ctx.arc(px0, py0, rr, sp.a - 1.1, sp.a + 1.1); ctx.stroke();
+      ctx.fillStyle = 'rgba(255,255,255,' + (0.9 * (1 - age)).toFixed(3) + ')';
+      ctx.beginPath(); ctx.arc(px0, py0, 2.2 * (1 - age) + 0.6, 0, Math.PI * 2); ctx.fill();
+      for (var k = 0; k < 3; k++) {
+        var sa = sp.a + Math.PI + (k - 1) * 0.6;
+        ctx.strokeStyle = hexA(sp.col, 0.6 * (1 - age)); ctx.lineWidth = 0.9;
+        ctx.beginPath(); ctx.moveTo(px0 + Math.cos(sa) * 2, py0 + Math.sin(sa) * 2); ctx.lineTo(px0 + Math.cos(sa) * (4 + age * 7), py0 + Math.sin(sa) * (4 + age * 7)); ctx.stroke();
+      }
+    });
+    ctx.restore();
+    window.__transmit = { packets: pktCount, sparks: renderRadar.sparks.length, tethers: Object.keys(tethered).length };
+
+    // draw bubbles
+    nodePos = [];
+    for (var i = 0; i < N; i++) {
+      var b = bubbles[i], n = b.n;
+      var r = b.r * b.scale;
+      nodePos.push({ x: b.x, y: b.y, r: r, n: n });
+      var col = bubbleColor(n);
+      var vote = n ? (n.kind === 'filter' ? 0 : n.vote) : 0;
+      var dom = dominant !== 0 && vote === dominant;
+      var pulse = dom ? 0.5 + 0.5 * Math.sin(t * 3.2 + i * 0.4) : 0;
+      var flipGlow = (t - b.flipT) < 1.2 ? 1 - (t - b.flipT) / 1.2 : 0;
+      var waveFlash = 0;
+      waveProg.forEach(function (pr) {
+        var rr = coreR * 1.05 + pr * (maxR - coreR * 1.05);
+        var dd = Math.abs(Math.hypot(b.x - cx, b.y - cy) - rr);
+        if (dd < 26) waveFlash = Math.max(waveFlash, (1 - dd / 26) * (1 - pr) * 0.8);
+      });
+
+      ctx.save(); ctx.globalCompositeOperation = 'lighter';
+      var bloomR = r * (2.1 + 0.4 * pulse);
+      var bloom = ctx.createRadialGradient(b.x, b.y, r * 0.7, b.x, b.y, bloomR);
+      bloom.addColorStop(0, hexA(col, 0.16 + 0.16 * pulse + 0.25 * flipGlow + 0.18 * waveFlash)); bloom.addColorStop(1, hexA(col, 0));
+      ctx.fillStyle = bloom; ctx.beginPath(); ctx.arc(b.x, b.y, bloomR, 0, Math.PI * 2); ctx.fill();
+      ctx.restore();
+
+      var body = ctx.createRadialGradient(b.x - r * 0.35, b.y - r * 0.4, r * 0.1, b.x, b.y, r);
+      body.addColorStop(0, 'rgba(40, 56, 78, 0.55)');
+      body.addColorStop(0.55, 'rgba(10, 16, 28, 0.62)');
+      body.addColorStop(1, 'rgba(3, 6, 12, 0.80)');
+      ctx.fillStyle = body; ctx.beginPath(); ctx.arc(b.x, b.y, r, 0, Math.PI * 2); ctx.fill();
+
+      ctx.save(); ctx.beginPath(); ctx.arc(b.x, b.y, r * 0.96, 0, Math.PI * 2); ctx.clip();
+      var ca = ctx.createRadialGradient(b.x, b.y + r * 0.95, r * 0.05, b.x, b.y + r * 0.75, r * 0.85);
+      ca.addColorStop(0, hexA(col, 0.55 + 0.2 * pulse)); ca.addColorStop(1, hexA(col, 0));
+      ctx.fillStyle = ca; ctx.fillRect(b.x - r, b.y - r, r * 2, r * 2);
+      ctx.restore();
+
+      ctx.save();
+      ctx.strokeStyle = hexA(col, Math.min(1, 0.8 + 0.2 * pulse)); ctx.lineWidth = 1.4 + 0.5 * pulse;
+      ctx.shadowColor = col; ctx.shadowBlur = 8 + 10 * pulse + 10 * flipGlow;
+      ctx.beginPath(); ctx.arc(b.x, b.y, r, 0, Math.PI * 2); ctx.stroke();
+      ctx.restore();
+      ctx.strokeStyle = hexA(col, 0.55); ctx.lineWidth = 1.2;
+      ctx.beginPath(); ctx.arc(b.x, b.y, r * 0.9, Math.PI * 0.2, Math.PI * 0.8); ctx.stroke();
+
+      ctx.strokeStyle = 'rgba(255,255,255,0.78)'; ctx.lineWidth = Math.max(1.4, r * 0.11); ctx.lineCap = 'round';
+      ctx.beginPath(); ctx.arc(b.x, b.y, r * 0.70, Math.PI * 1.08, Math.PI * 1.50); ctx.stroke();
+      ctx.fillStyle = 'rgba(255,255,255,0.55)';
+      ctx.beginPath(); ctx.arc(b.x + r * 0.42, b.y - r * 0.50, r * 0.07, 0, Math.PI * 2); ctx.fill();
+
+      var lab = bubbleLabel(n);
+      var fs = lab.length >= 5 ? r * 0.46 : (lab.length === 4 ? r * 0.54 : r * 0.62);
+      ctx.font = '700 ' + fs.toFixed(1) + 'px "JetBrains Mono", monospace';
+      ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.fillStyle = '#F4F8FF';
+      ctx.shadowColor = col; ctx.shadowBlur = 6;
+      ctx.fillText(lab, b.x, b.y + r * 0.04);
+      ctx.shadowBlur = 0;
+    }
+
+    // ---------------- AI CORE ----------------
+    var coreGlow = ctx.createRadialGradient(cx, cy, coreR * 0.2, cx, cy, coreR * 1.6);
+    coreGlow.addColorStop(0, hexA(sigCol, 0.38 + 0.22 * breath + 0.25 * thump + fire * 0.3)); coreGlow.addColorStop(1, 'rgba(0,0,0,0)');
+    ctx.fillStyle = coreGlow; ctx.beginPath(); ctx.arc(cx, cy, coreR * 1.6, 0, Math.PI * 2); ctx.fill();
+    var cg = ctx.createRadialGradient(cx, cy - coreR * 0.3, coreR * 0.1, cx, cy, coreR);
+    cg.addColorStop(0, 'rgba(16, 48, 70, 0.98)'); cg.addColorStop(1, 'rgba(3, 10, 18, 0.98)');
+    ctx.fillStyle = cg; ctx.beginPath(); ctx.arc(cx, cy, coreR, 0, Math.PI * 2); ctx.fill();
+    var corePulseR = coreR * (1 + 0.025 * breath + 0.03 * thump);
+    ctx.strokeStyle = hexA(sigCol, 0.75 + 0.25 * breath); ctx.lineWidth = 2.2 + 1.2 * thump; ctx.shadowColor = sigCol; ctx.shadowBlur = 18 + 18 * breath + 22 * thump + fire * 22;
+    ctx.beginPath(); ctx.arc(cx, cy, corePulseR, 0, Math.PI * 2); ctx.stroke();
+    ctx.save(); ctx.globalCompositeOperation = 'lighter';
+    ctx.strokeStyle = hexA(waveCol, 0.25 + 0.45 * thump); ctx.lineWidth = 3 + 3 * thump;
+    ctx.beginPath(); ctx.arc(cx, cy, corePulseR * 1.06, 0, Math.PI * 2); ctx.stroke(); ctx.restore();
+    ctx.shadowBlur = 0;
+
+    drawRobotImage(cx, cy, coreR, sig, fire, breath, thump);
+    var badgeTxt = 'AI CORE';
+    ctx.font = '700 ' + Math.max(8, Math.round(coreR * 0.17)) + 'px Inter, sans-serif';
+    var bw = ctx.measureText(badgeTxt).width + 14, bh = Math.max(12, coreR * 0.30);
+    var by = cy + coreR * 1.10 + bh * 0.62;
+    ctx.save();
+    ctx.beginPath(); ctx.roundRect(cx - bw / 2, by - bh / 2, bw, bh, bh / 2);
+    ctx.fillStyle = 'rgba(4, 7, 13, 0.92)'; ctx.fill();
+    ctx.strokeStyle = hexA(sigCol, 0.7); ctx.lineWidth = 1; ctx.shadowColor = sigCol; ctx.shadowBlur = 8 + 6 * breath;
+    ctx.stroke();
+    ctx.shadowBlur = 0;
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillStyle = 'rgba(232, 250, 255, 0.96)';
+    ctx.fillText(badgeTxt, cx, by + 0.5);
+    ctx.restore();
+
+    requestAnimationFrame(renderRadar);
+  }
+  requestAnimationFrame(renderRadar);
+
+  var ABBR = {
+    'ADX': 'ADX', 'ADX Wilder': 'ADXW', 'AMA': 'AMA', 'Bollinger Bands': 'BB', 'DEMA': 'DEMA', 'Envelopes': 'ENV',
+    'FRAMA': 'FRAMA', 'Ichimoku': 'ICH', 'Moving Average': 'MA', 'Parabolic SAR': 'SAR', 'TEMA': 'TEMA', 'VIDYA': 'VIDYA',
+    'Bears Power': 'BEAR', 'Bulls Power': 'BULL', 'Chaikin Oscillator': 'CHO', 'CCI': 'CCI', 'DeMarker': 'DEM',
+    'Force Index': 'FI', 'MACD': 'MACD', 'Momentum': 'MOM', 'OsMA': 'OSMA', 'RSI': 'RSI', 'RVI': 'RVI',
+    'Stochastic': 'STOCH', 'TriX': 'TRIX', 'Williams %R': 'WPR', 'Accumulation/Distribution': 'A/D',
+    'Money Flow Index': 'MFI', 'On Balance Volume': 'OBV', 'Tick Volumes': 'TVOL', 'Accelerator Oscillator': 'AC',
+    'Alligator': 'GATOR', 'Awesome Oscillator': 'AO', 'Fractals': 'FRAC', 'Market Facilitation Index': 'BWMF',
+    'ATR': 'ATR', 'Standard Deviation': 'STD', 'Gator Oscillator': 'GATR'
+  };
+  function bubbleLabel(n) {
+    if (!n) return '';
+    if (ABBR[n.name]) return ABBR[n.name];
+    return String(n.name).replace(/[^A-Za-z]/g, '').slice(0, 4).toUpperCase();
+  }
+
+  function bubbleAt(mx, my) {
+    for (var i = nodePos.length - 1; i >= 0; i--) {
+      var dx = nodePos[i].x - mx, dy = nodePos[i].y - my;
+      var rr = (nodePos[i].r || 18) + 2;
+      if (dx * dx + dy * dy < rr * rr) return i;
+    }
+    return -1;
+  }
+  canvas.addEventListener('mousemove', function (e) {
+    var rect = canvas.getBoundingClientRect();
+    var mx = e.clientX - rect.left, my = e.clientY - rect.top;
+    hoverIdx = bubbleAt(mx, my);
+    canvas.style.cursor = hoverIdx >= 0 ? 'pointer' : 'default';
+    if (hoverIdx >= 0 && nodePos[hoverIdx].n) {
+      var n = nodePos[hoverIdx].n;
+      var lab = n.kind === 'filter' ? (n.active ? 'ACTIVE' : 'INACTIVE') : (n.vote > 0 ? 'BUY' : (n.vote < 0 ? 'SELL' : 'NEUTRAL'));
+      var lc = n.kind === 'filter' ? COL.gold : (n.vote > 0 ? COL.buy : (n.vote < 0 ? COL.sell : '#F5C542'));
+      tip.innerHTML = '<div class="tn">' + esc(n.name) + '</div>' + esc(n.category) + ' • ' + esc(n.value || '') + '<br/>VOTE: <span style="color:' + lc + ';font-weight:700">' + lab + '</span>';
+      tip.style.display = 'block';
+      var tx = nodePos[hoverIdx].x + nodePos[hoverIdx].r + 8, ty = nodePos[hoverIdx].y + 8;
+      if (tx + tip.offsetWidth > rect.width) tx = nodePos[hoverIdx].x - nodePos[hoverIdx].r - tip.offsetWidth - 8;
+      if (ty + tip.offsetHeight > rect.height) ty = nodePos[hoverIdx].y - tip.offsetHeight - 8;
+      tip.style.left = tx + 'px'; tip.style.top = ty + 'px';
+    } else { tip.style.display = 'none'; }
+  });
+  canvas.addEventListener('mouseleave', function () { hoverIdx = -1; tip.style.display = 'none'; });
+  canvas.addEventListener('click', function (e) {
+    var rect = canvas.getBoundingClientRect();
+    if (bubbleAt(e.clientX - rect.left, e.clientY - rect.top) >= 0) setModal(true);
+  });
+
+  // ---------------- balance sparkline ----------------
+  var balHist = [];
+  var lastBal = null;
+  function drawSpark() {
+    var svg = document.getElementById('spark');
+    var live = balHist.slice();
+    if (!live.length) { svg.innerHTML = ''; return; }
+    // subtle rising baseline (cinematic) blended with real live equity changes
+    var base = [0, 0.06, 0.03, 0.12, 0.18, 0.14, 0.25, 0.31, 0.28, 0.38, 0.45, 0.42, 0.53, 0.6, 0.57, 0.68, 0.76, 0.73, 0.85, 0.92, 1.0];
+    var mn0 = Math.min.apply(null, live), mx0 = Math.max.apply(null, live);
+    var changed = mx0 - mn0 > 0.004;
+    var series;
+    if (!changed) {
+      series = base.slice();
+    } else {
+      var span = Math.max(mx0 - mn0, 0.5);
+      var lv = live.map(function (v) { return (v - mn0) / span; });
+      while (lv.length < base.length) lv.unshift(lv[0]);
+      series = base.map(function (bv, i) { return bv * 0.45 + lv[i] * 0.55; });
+    }
+    var mn = Math.min.apply(null, series), mx = Math.max.apply(null, series);
+    var pts = series.map(function (v, i) {
+      var x = (i / (series.length - 1)) * 104 + 3;
+      var y = 35 - ((v - mn) / Math.max(mx - mn, 1e-6)) * 28;
+      return x.toFixed(1) + ',' + y.toFixed(1);
+    });
+    var last = pts[pts.length - 1].split(',');
+    svg.innerHTML = '<defs><linearGradient id="sg" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#00E5FF"/><stop offset="1" stop-color="#00F5A0"/></linearGradient>' +
+      '<linearGradient id="sf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#00F5A0" stop-opacity="0.28"/><stop offset="1" stop-color="#00E5FF" stop-opacity="0"/></linearGradient></defs>' +
+      '<polygon points="3,40 ' + pts.join(' ') + ' 107,40" fill="url(#sf)"/>' +
+      '<polyline points="' + pts.join(' ') + '" fill="none" stroke="url(#sg)" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" style="filter:drop-shadow(0 0 4px rgba(0,245,160,0.8))"/>' +
+      '<circle cx="' + last[0] + '" cy="' + last[1] + '" r="2.4" fill="#B9FFE4" style="filter:drop-shadow(0 0 5px #00F5A0)"/>';
+  }
+
+  // ---------------- stream ----------------
+  var clientStream = [];
+  var lastF3Log = 0;
+  var lastStatus = null;
+  function nowHMS() { return new Date().toLocaleTimeString('en-GB', { timeZone: 'Asia/Kuala_Lumpur', hour12: false }); }
+  function pushClient(kind, html) {
+    clientStream.unshift({ time: nowHMS(), kind: kind, html: html, ts: Date.now() });
+    if (clientStream.length > 40) clientStream.length = 40;
+  }
+  function fmtServerEvent(ev) {
+    var msg = ev.msg || '';
+    var kind = ev.kind || 'SYS';
+    var label = { FLIP: 'INDICATOR FLIP', NEWS: 'NEWS FILTER', SIGNAL: 'F3 DECISION', BUY: 'AUTO ENTRY', SELL: 'AUTO ENTRY', TP: 'BASKET TP', SL: 'BASKET SL', AUTO: 'AUTO ENTRY', SYS: 'SYSTEM', CLOSE: 'BASKET', ERR: 'ERROR', WARN: 'WARNING' }[kind] || kind;
+    var body = msg;
+    if (msg.indexOf(label) === 0) body = msg.substring(label.length).trim();
+    var cls = /BUY/.test(body) && kind !== 'NEWS' ? 'g' : (/SELL/.test(body) ? 'r' : (kind === 'NEWS' ? (/BLOCKED/.test(body) ? 'a' : 'g') : 'c'));
+    return { time: (ev.time || '').replace(' MYT', ''), kind: label, html: '<span class="' + cls + '">' + esc(body) + '</span>', srv: true };
+  }
+
+  function renderStream(data) {
+    var rows = [];
+    var pb = Number(data.f3_p_buy || 0), ps = Number(data.f3_p_sell || 0), thr = Number(data.f3_threshold || 0.5266);
+    var sig = data.decision ? data.decision.signal : 'WAIT';
+    var nf = data.news_filter || {};
+    var dec = data.decision || {};
+    var b = data.basket || {};
+    var tnow = nowHMS();
+    rows.push({ time: tnow, kind: 'F3 PROBABILITY', html: 'P_BUY <b class="g">' + pb.toFixed(4) + '</b> | P_SELL <b class="r">' + ps.toFixed(4) + '</b> | THR <b class="y">' + thr.toFixed(4) + '</b>' });
+    rows.push({ time: tnow, kind: 'F3 DECISION', html: '<b class="' + (sig === 'BUY' ? 'g' : (sig === 'SELL' ? 'r' : 'c')) + '">' + esc(sig) + '</b> • SCORE ' + Number(dec.score_pct || 0).toFixed(2) + ' • ' + esc(data.strategy_name || '') });
+    rows.push({ time: tnow, kind: 'CONFLUENCE', html: 'SCORE <b class="c">' + Number(dec.confluence_score_pct || 0).toFixed(1) + '%</b> | BUY ' + (dec.buy_votes || 0) + ' • SELL ' + (dec.sell_votes || 0) + ' • NEUTRAL ' + (dec.neutral_votes || 0) });
+    rows.push({ time: tnow, kind: 'NEWS FILTER', html: nf.blocked ? '<b class="a">BLOCKED</b> • ' + esc(nf.reason || '') : '<b class="g">CLEAR</b> • SPR ' + esc(nf.spread_pts) + 'pt / MED ' + esc(nf.median_spread_pts) + 'pt • R3 ' + esc(nf.range3) + ' / ATR ' + esc(nf.atr14) });
+    rows.push({ time: tnow, kind: 'BASKET 383838', html: (b.count || 0) + '/2 LAYERS • ' + Number(b.lots || 0).toFixed(2) + ' LOT • PNL <b class="' + (b.pnl_usd > 0 ? 'g' : (b.pnl_usd < 0 ? 'r' : '')) + '">$' + Number(b.pnl_usd || 0).toFixed(2) + '</b> • AUTO ' + (data.auto_entry_enabled ? '<b class="g">ON</b>' : '<b class="y">OFF</b>') });
+
+    var evs = [];
+    (data.stream || []).forEach(function (e) { evs.push(fmtServerEvent(e)); });
+    (data.events || []).forEach(function (e) { var f = fmtServerEvent(e); if (!evs.some(function (x) { return x.time === f.time && x.html === f.html; })) evs.push(f); });
+    clientStream.forEach(function (e) { evs.push(e); });
+    evs.sort(function (a, c) { return (c.time || '').localeCompare(a.time || ''); });
+    rows = rows.concat(evs);
+
+    var body = document.getElementById('streamBody');
+    var maxRows = Math.max(4, Math.floor(body.clientHeight / 21));
+    body.innerHTML = rows.slice(0, maxRows).map(function (r) {
+      return '<div class="srow"><span class="t">' + esc(r.time) + '</span><span class="k">' + esc(r.kind) + '</span><span class="m">' + r.html + '</span></div>';
+    }).join('');
+    document.getElementById('streamFoot').textContent = '// SYSTEM MONITORING 38 INDICATORS • AI CORE ACTIVE • ' + (data.strategy_name || 'F3_8USD_2026') + ' • 0.02×2 • SL -$30 / TP +$30';
+  }
+
+  // ---------------- DOM ----------------
+  function updateDOM(data) {
+    var live = data.status === 'live';
+    document.getElementById('liveDot').classList.toggle('off', !live);
+    document.getElementById('chartDot').classList.toggle('off', !live);
+    document.getElementById('liveTxt').textContent = live ? 'LIVE' : (data.status === 'cached_preview' ? 'CACHED' : 'SYNC');
+    document.getElementById('chartLiveTxt').textContent = live ? 'LIVE' : 'OFFLINE';
+    if (lastStatus !== data.status) { if (lastStatus !== null) pushClient('STATUS', 'MT5 STATUS -> ' + esc(data.status)); lastStatus = data.status; }
+
+    if (data.account && data.account.login) {
+      document.getElementById('acctSub').textContent = 'DEMO ' + data.account.login + ' • F3 $8.00 ENGINE';
+      var bal = Number(data.account.equity != null ? data.account.equity : data.account.balance);
+      var bv = document.getElementById('balValue');
+      if (isFinite(bal) && bal > 0) {
+        if (lastBal === null || Math.abs(bal - lastBal) > 0.0001 || balHist.length === 0) {
+          if (balHist.length === 0) balHist.push(bal);
+          balHist.push(bal); if (balHist.length > 80) balHist.shift();
+          drawSpark();
+        }
+        var arrow = '';
+        if (lastBal !== null && Math.abs(bal - lastBal) > 0.0001) {
+          var up = bal > lastBal;
+          bv.classList.remove('up', 'down'); void bv.offsetWidth; bv.classList.add(up ? 'up' : 'down');
+          arrow = up ? ' ↑' : ' ↓';
+          setTimeout(function () { bv.classList.remove('up', 'down'); }, 1200);
+        }
+        if (!arrow) arrow = (balHist.length > 1 && bal < balHist[0]) ? ' ↓' : ' ↑';
+        bv.innerHTML = '$' + bal.toFixed(2) + '<span class="bal-arrow ' + (arrow.indexOf('↓') >= 0 ? 'dn' : 'up') + '">' + arrow + '</span>';
+        lastBal = bal;
+      }
+    }
+
+    var tfBtns = document.querySelectorAll('.tf-btn');
+    for (var i = 0; i < tfBtns.length; i++) tfBtns[i].classList.toggle('active', tfBtns[i].getAttribute('data-tf') === data.tf);
+    document.getElementById('chartTfLabel').textContent = 'TIMEFRAME: ' + (data.tf || 'M5');
+    if (data.myt_time) document.getElementById('mytClock').textContent = data.myt_time + ' MYT';
+
+    var autoOn = !!data.auto_entry_enabled;
+    document.getElementById('autoBtn').classList.toggle('on', autoOn);
+    document.getElementById('autoBtnText').textContent = autoOn ? 'AUTO ENTRY: ON' : 'AUTO ENTRY: OFF';
+
+    var nf = data.news_filter || { blocked: false, reason: 'OK' };
+    var np = document.getElementById('newsPill');
+    np.classList.toggle('blocked', !!nf.blocked); np.classList.toggle('clear', !nf.blocked);
+    document.getElementById('newsTxt').textContent = nf.blocked ? 'NEWS: BLOCKED' : 'NEWS: CLEAR';
+    np.title = nf.blocked ? ('Blocked: ' + (nf.reason || '')) : 'Major USD news filter: clear';
+
+    if (data.tick) {
+      var dg = data.tick.digits || 2;
+      var cp = document.getElementById('chPrice');
+      var prev = parseFloat(cp.getAttribute('data-v') || '0');
+      cp.textContent = Number(data.tick.bid).toFixed(dg);
+      cp.classList.toggle('down', prev > 0 && data.tick.bid < prev);
+      cp.setAttribute('data-v', data.tick.bid);
+      document.getElementById('chMeta').textContent = 'ASK ' + Number(data.tick.ask).toFixed(dg) + ' • SPR ' + data.tick.spread_pts + 'pt';
+    }
+
+    var dec = data.decision || {};
+    var sig = dec.signal || 'WAIT';
+    var pb = Number(data.f3_p_buy != null ? data.f3_p_buy : 0.5), ps = Number(data.f3_p_sell != null ? data.f3_p_sell : 0.5);
+    var thr = Number(data.f3_threshold || 0.5266);
+    var blocked = !!nf.blocked;
+    var cls = blocked ? 'news' : (sig === 'BUY' ? 'buy' : (sig === 'SELL' ? 'sell' : 'wait'));
+    var lead = Math.max(pb, ps);
+    var pctEl = document.getElementById('convPct');
+    pctEl.textContent = (lead * 100).toFixed(1) + '%';
+    pctEl.className = 'conv-pct ' + cls;
+    var bias = blocked ? 'NEWS BLOCKED' : (sig === 'BUY' ? 'STRONG BUY BIAS' : (sig === 'SELL' ? 'STRONG SELL BIAS' : (pb >= ps ? 'STANDBY • LEAN BUY' : 'STANDBY • LEAN SELL')));
+    var biasEl = document.getElementById('convBias');
+    biasEl.textContent = bias; biasEl.className = 'conv-bias ' + cls;
+    var onCount = Math.round(lead * 20);
+    var segs = segBar.children;
+    for (var s2 = 0; s2 < segs.length; s2++) segs[s2].className = 'seg' + (s2 < onCount ? ' on ' + cls : '');
+    document.getElementById('thrLbl').textContent = 'F3 THR ' + (thr * 100).toFixed(1) + '%';
+    var orbCls = blocked ? 'news' : (pb >= ps ? (lead > thr ? 'buy' : 'wait') : (lead > thr ? 'sell' : 'wait'));
+    if (!blocked && lead > 0.5) orbCls = pb >= ps ? 'buy' : 'sell';
+    document.getElementById('convOrb').className = 'conv-orb ' + orbCls;
+    var prog = document.getElementById('orbProg');
+    var C = 2 * Math.PI * 90;
+    prog.setAttribute('stroke-dashoffset', (C * (1 - Math.max(0, Math.min(1, lead)))).toFixed(1));
+    prog.setAttribute('stroke', orbCls === 'buy' ? '#00F5A0' : (orbCls === 'sell' ? '#FF3366' : (orbCls === 'news' ? '#FBBF24' : '#00E5FF')));
+    document.getElementById('orbThr').setAttribute('transform', 'rotate(' + (thr * 360).toFixed(1) + ' 100 100)');
+    document.getElementById('convSub').textContent = blocked ? ('News filter: ' + (nf.reason || 'blocked')) : ('F3 weighted model • lead ' + (pb >= ps ? 'BUY' : 'SELL') + ' • closed M5 bar');
+    document.getElementById('pBuy').textContent = (pb * 100).toFixed(2) + '%';
+    document.getElementById('pSell').textContent = (ps * 100).toFixed(2) + '%';
+
+    var specs = data.specs || {};
+    var lot = Number(specs.lot_per_layer != null ? specs.lot_per_layer : 0.02).toFixed(2);
+    document.getElementById('specLine').innerHTML = '<b>' + lot + '×' + (specs.layers || 2) + '</b> • ' + (specs.layer_spacing_pips || data.layer_spacing_pips || 15) + 'p • SL -$' + Number(specs.sl_usd || 30).toFixed(0) + ' / TP +$' + Number(specs.tp_usd || 30).toFixed(0);
+
+    var badge = document.getElementById('entryBadge');
+    badge.className = 'ch-badge' + (sig === 'BUY' ? ' buy' : (sig === 'SELL' ? ' sell' : ''));
+    badge.textContent = blocked ? 'NEWS BLOCKED' : (sig === 'BUY' ? 'F3 • BUY' : (sig === 'SELL' ? 'F3 • SELL' : 'STANDBY'));
+
+    var bb = document.getElementById('btnBuy'), bs = document.getElementById('btnSell');
+    bb.className = 'dbtn sig-orb buy' + (sig === 'BUY' ? ' active' : (!blocked && pb >= ps ? ' lean' : ''));
+    bs.className = 'dbtn sig-orb sell' + (sig === 'SELL' ? ' active' : (!blocked && ps > pb ? ' lean' : ''));
+    document.getElementById('buySub').textContent = sig === 'BUY' ? 'ACTIVE' : (blocked ? 'BLOCKED' : (pb >= ps ? 'LEAN' : 'STANDBY'));
+    document.getElementById('sellSub').textContent = sig === 'SELL' ? 'ACTIVE' : (blocked ? 'BLOCKED' : (ps > pb ? 'LEAN' : 'STANDBY'));
+
+    if (data.basket) {
+      var b = data.basket;
+      document.getElementById('basketInfo').textContent = 'BASKET ' + b.count + '/2 • ' + Number(b.lots).toFixed(2) + ' LOT' + (b.side ? ' (' + b.side + ')' : '');
+      var pnl = Number(b.pnl_usd || 0);
+      var pe = document.getElementById('basketPnl');
+      pe.textContent = (pnl >= 0 ? '+$' : '-$') + Math.abs(pnl).toFixed(2);
+      pe.className = 'pnl ' + (pnl > 0.005 ? 'pos' : (pnl < -0.005 ? 'neg' : ''));
+    }
+
+    renderStream(data);
+    updateAura(data);
+    if (document.getElementById('modal').classList.contains('open')) renderModal(data);
+  }
+
+  function renderModal(data) {
+    var nodes = data.indicators || [];
+    document.getElementById('modalTitle').textContent = '38-INDICATOR VOTES • ' + (data.tf || 'M5') + ' • ' + nodes.length + ' NODES';
+    document.getElementById('voteGrid').innerHTML = nodes.map(function (n) {
+      var c = n.kind === 'filter' ? 'flt' : (n.vote > 0 ? 'buy' : (n.vote < 0 ? 'sell' : ''));
+      var lab = n.kind === 'filter' ? (n.active ? 'FILTER ACTIVE' : 'FILTER INACTIVE') : (n.vote > 0 ? 'BUY' : (n.vote < 0 ? 'SELL' : 'NEUTRAL'));
+      var lc = n.kind === 'filter' ? COL.gold : (n.vote > 0 ? COL.buy : (n.vote < 0 ? COL.sell : COL.ice));
+      return '<div class="vitem ' + c + '"><div class="vn">' + esc(n.name) + '</div><div class="vv">' + esc(n.category) + ' • ' + esc(n.value || '') + '</div><div class="vs" style="color:' + lc + '">' + lab + '</div></div>';
+    }).join('');
+  }
+
+  function updateAura(data) {
+    var pb = Number(data.f3_p_buy != null ? data.f3_p_buy : 0.5), ps = Number(data.f3_p_sell != null ? data.f3_p_sell : 0.5);
+    var lead = Math.max(pb, ps) * 100;
+    var sig = data.decision ? data.decision.signal : 'WAIT';
+    var blocked = !!(data.news_filter && data.news_filter.blocked);
+    var aura = document.getElementById('aura');
+    if (!(lead > 50) || blocked) { aura.style.opacity = '0'; return; }
+    var buyLead = pb >= ps;
+    var strength = Math.min(1, (lead - 50) / 8);            // 50% -> 58% ramps up
+    if (sig === 'BUY' || sig === 'SELL') strength = Math.min(1, strength + 0.35);
+    var peak = 0.14 + 0.12 * strength;                       // 0.14 -> 0.26
+    var rgb = buyLead ? '0, 245, 160' : '255, 51, 102';
+    aura.style.setProperty('--aura-c', 'rgba(' + rgb + ', ' + peak.toFixed(3) + ')');
+    aura.style.setProperty('--aura-e', 'rgba(' + rgb + ', ' + (peak * 0.55).toFixed(3) + ')');
+    aura.style.opacity = '1';
+  }
+
+  // ---------------- data ----------------
+  function applyState(data) {
+    if (!data || !data.decision) { latestState = data || latestState; return; }
+    latestState = data;
+    try { updateChart(data); } catch (e) { console.warn('chart', e); }
+    updateDOM(data);
+  }
+  function pollOnce() {
+    return fetch('/api/state', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(applyState).catch(function () {});
+  }
+  function connectWS() {
+    var proto = location.protocol === 'https:' ? 'wss://' : 'ws://';
+    var ws;
+    try { ws = new WebSocket(proto + location.host + '/ws'); } catch (e) { setTimeout(connectWS, 3000); return; }
+    ws.onmessage = function (ev) { try { applyState(JSON.parse(ev.data)); } catch (e) {} };
+    ws.onclose = function () { setTimeout(connectWS, 2500); };
+    ws.onerror = function () { try { ws.close(); } catch (e) {} };
+  }
+  connectWS();
+  pollOnce();
+  setInterval(pollOnce, 5000);
+
+  // ---------------- controls ----------------
+  document.getElementById('tfGroup').addEventListener('click', function (e) {
+    var btn = e.target.closest('.tf-btn');
+    if (!btn) return;
+    fetch('/api/timeframe', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ tf: btn.getAttribute('data-tf') }) }).then(pollOnce).catch(function () {});
+  });
+  // VIEW-ONLY: AUTO ENTRY pill is status-only (toggle disabled in the UI; server also locks public requests)
+  var VIEW_ONLY = true;
+  document.getElementById('autoBtn').addEventListener('click', function (ev) {
+    if (VIEW_ONLY) { ev.preventDefault(); ev.stopPropagation(); return; }
+    var next = !(latestState && latestState.auto_entry_enabled);
+    if (next && !window.confirm('Turn AUTO ENTRY ON?\nF3 $8.00 engine: 0.02 lot x 2 layers, magic 383838, SL -$30 / TP +$30, major USD news filter (demo 6760102).')) return;
+    fetch('/api/auto-entry', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ enabled: next }) }).then(pollOnce).catch(function () {});
+  });
+  document.getElementById('closeBasketBtn').addEventListener('click', function () {
+    if (!window.confirm('Close all magic 383838 positions?')) return;
+    fetch('/api/close-basket', { method: 'POST' }).catch(function () {});
+  });
+  function setModal(open) {
+    document.getElementById('modal').classList.toggle('open', open);
+    document.getElementById('backdrop').classList.toggle('open', open);
+    if (open && latestState) renderModal(latestState);
+  }
+  document.getElementById('inspectBtn').addEventListener('click', function () { setModal(true); });
+  document.getElementById('modalClose').addEventListener('click', function () { setModal(false); });
+  document.getElementById('backdrop').addEventListener('click', function () { setModal(false); });
+})();
+</script>
+
+<canvas id="beamCanvas" aria-hidden="true"></canvas>
+<style>
+  #beamCanvas { position: fixed; inset: 0; width: 100vw; height: 100vh; pointer-events: none; z-index: 35; }
+  #chartCard.beam-active-buy { box-shadow: 0 0 0 1px rgba(0,245,160,0.55), 0 0 26px rgba(0,245,160,0.35), inset 0 1px 0 rgba(255,255,255,0.06) !important; animation: chartPulseBuy 1.6s ease-in-out infinite; }
+  #chartCard.beam-active-sell { box-shadow: 0 0 0 1px rgba(255,59,107,0.55), 0 0 26px rgba(255,59,107,0.35), inset 0 1px 0 rgba(255,255,255,0.06) !important; animation: chartPulseSell 1.6s ease-in-out infinite; }
+  @keyframes chartPulseBuy { 0%,100% { box-shadow: 0 0 0 1px rgba(0,245,160,0.45), 0 0 18px rgba(0,245,160,0.25); } 50% { box-shadow: 0 0 0 1px rgba(0,245,160,0.85), 0 0 38px rgba(0,245,160,0.5); } }
+  @keyframes chartPulseSell { 0%,100% { box-shadow: 0 0 0 1px rgba(255,59,107,0.45), 0 0 18px rgba(255,59,107,0.25); } 50% { box-shadow: 0 0 0 1px rgba(255,59,107,0.85), 0 0 38px rgba(255,59,107,0.5); } }
+</style>
+<script>
+(function () {
+  var cv = document.getElementById('beamCanvas');
+  var ctx = cv.getContext('2d');
+  var radar = document.getElementById('radarCanvas');
+  var buyEl = document.getElementById('btnBuy');
+  var sellEl = document.getElementById('btnSell');
+  var chartEl = document.getElementById('chartCard');
+  var midEl = document.querySelector('.middle');
+  var basketEl = document.getElementById('basketInfo');
+  var impacts = [];
+  var lastImpact = { s1: -10, s2: -10 };
+  var prevU = { s1: [], s2: [] };
+  var alpha = 0;          // fade in/out
+  var curDir = null;
+  var W = 0, H = 0, dpr = 1;
+
+  function rgba(hex, a) {
+    var n = parseInt(hex.slice(1), 16);
+    return 'rgba(' + (n >> 16) + ',' + ((n >> 8) & 255) + ',' + (n & 255) + ',' + Math.max(0, Math.min(1, a)).toFixed(3) + ')';
+  }
+  function bez(p, u) {
+    var m = 1 - u;
+    return {
+      x: m*m*m*p[0].x + 3*m*m*u*p[1].x + 3*m*u*u*p[2].x + u*u*u*p[3].x,
+      y: m*m*m*p[0].y + 3*m*m*u*p[1].y + 3*m*u*u*p[2].y + u*u*u*p[3].y
+    };
+  }
+  function path(p) {
+    ctx.beginPath(); ctx.moveTo(p[0].x, p[0].y);
+    ctx.bezierCurveTo(p[1].x, p[1].y, p[2].x, p[2].y, p[3].x, p[3].y);
+  }
+  function coreGeom() {
+    var r = radar.getBoundingClientRect();
+    var w = r.width, h = r.height;
+    return { x: r.left + w / 2, y: r.top + h / 2, r: Math.max(30, Math.min(w, h) * 0.15) * 1.08 };
+  }
+  function state() {
+    var bc = buyEl.className, sc = sellEl.className;
+    var basket = (basketEl && basketEl.textContent) || '';
+    var openSide = /\(BUY\)/.test(basket) ? 'BUY' : (/\(SELL\)/.test(basket) ? 'SELL' : null);
+    if (openSide) return { dir: openSide, level: 'active' };
+    if (/\bactive\b/.test(bc)) return { dir: 'BUY', level: 'active' };
+    if (/\bactive\b/.test(sc)) return { dir: 'SELL', level: 'active' };
+    if (/\blean\b/.test(bc)) return { dir: 'BUY', level: 'lean' };
+    if (/\blean\b/.test(sc)) return { dir: 'SELL', level: 'lean' };
+    return { dir: null, level: 'none' };
+  }
+  function resize() {
+    dpr = Math.min(2, window.devicePixelRatio || 1);
+    W = window.innerWidth; H = window.innerHeight;
+    cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+  }
+  window.addEventListener('resize', resize);
+  resize();
+
+  function comet(p, u, col, size, tailLen, a) {
+    var h = bez(p, u);
+    var tu = Math.max(0, u - tailLen);
+    var t0 = bez(p, tu);
+    var g = ctx.createLinearGradient(t0.x, t0.y, h.x, h.y);
+    g.addColorStop(0, rgba(col, 0)); g.addColorStop(1, rgba(col, 0.9 * a));
+    ctx.strokeStyle = g; ctx.lineWidth = size * 0.9; ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.moveTo(t0.x, t0.y); ctx.lineTo(h.x, h.y); ctx.stroke();
+    var hg = ctx.createRadialGradient(h.x, h.y, 0, h.x, h.y, size * 3.2);
+    hg.addColorStop(0, 'rgba(255,255,255,' + (0.98 * a).toFixed(3) + ')');
+    hg.addColorStop(0.3, rgba(col, 0.9 * a));
+    hg.addColorStop(1, rgba(col, 0));
+    ctx.fillStyle = hg; ctx.beginPath(); ctx.arc(h.x, h.y, size * 3.2, 0, Math.PI * 2); ctx.fill();
+  }
+
+  function frame(now) {
+    var t = now / 1000;
+    var dt = Math.min(0.05, Math.max(0.001, t - (frame.lastT || t)));
+    frame.lastT = t;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, W, H);
+
+    var st = state();
+    if (st.dir) curDir = st.dir;
+    var target = st.dir ? 1 : 0;
+    alpha += (target - alpha) * Math.min(1, dt * 3.5);
+    var drawn = 0, packets = 0;
+    var active = st.level === 'active';
+
+    if (alpha > 0.01 && curDir && radar && chartEl) {
+      var col = curDir === 'BUY' ? '#00F5A0' : '#FF3B6B';
+      var orbEl = curDir === 'BUY' ? buyEl : sellEl;
+      var o = orbEl.getBoundingClientRect();
+      var ocx = o.left + o.width / 2, ocy = o.top + o.height / 2, orad = o.width / 2;
+      var c = coreGeom();
+      var ch = chartEl.getBoundingClientRect();
+      var mid = midEl ? midEl.getBoundingClientRect() : { bottom: ch.top - 14 };
+      var gapY = (mid.bottom + ch.top) / 2;
+      var land = { x: ch.right - 92, y: ch.top + 1 };
+
+      // Segment 1: AI CORE right edge -> left rim of orb
+      var s1 = [
+        { x: c.x + c.r, y: c.y - 4 },
+        { x: c.x + c.r + (o.left - c.x - c.r) * 0.55, y: c.y - 30 },
+        { x: o.left - 70, y: ocy + 18 },
+        { x: ocx - orad * 0.98, y: ocy + orad * 0.12 }
+      ];
+      // Segment 2: orb bottom-left rim -> down right edge -> through row gap -> chart top-right rim
+      var rightX = Math.min(W - 7, o.right + 22);
+      var startA = 0.42 * Math.PI;
+      var s2 = [
+        { x: ocx + Math.cos(startA) * orad * 0.98, y: ocy + Math.sin(startA) * orad * 0.98 },
+        { x: rightX, y: o.bottom + 28 },
+        { x: rightX, y: gapY - 4 },
+        { x: rightX - 26, y: gapY }
+      ];
+      var s3 = [
+        { x: rightX - 26, y: gapY },
+        { x: land.x + 150, y: gapY },
+        { x: land.x + 40, y: gapY },
+        land
+      ];
+
+      ctx.save();
+      ctx.globalCompositeOperation = 'lighter';
+      var a = alpha;
+      // conduits
+      [s1, s2, s3].forEach(function (p, idx) {
+        var lw = active ? 1.6 : 1.0;
+        ctx.strokeStyle = rgba(col, (active ? 0.22 : 0.12) * a); ctx.lineWidth = lw * 5;
+        path(p); ctx.stroke();
+        ctx.strokeStyle = rgba(col, (active ? 0.85 : 0.5) * a); ctx.lineWidth = lw;
+        path(p); ctx.stroke();
+        if (active) { ctx.strokeStyle = 'rgba(255,255,255,' + (0.35 * a).toFixed(3) + ')'; ctx.lineWidth = 0.6; path(p); ctx.stroke(); }
+      });
+
+      // segment 1 packets (core -> orb): 2-3
+      var n1 = 2;
+      var sp1 = active ? 0.75 : 0.5;
+      for (var i = 0; i < n1; i++) {
+        var u = (t * sp1 + i / n1) % 1;
+        comet(s1, u, col, active ? 2.4 : 1.9, 0.12, a);
+        packets++;
+      }
+      // orb exit glow
+      var eg = ctx.createRadialGradient(s2[0].x, s2[0].y, 0, s2[0].x, s2[0].y, 10);
+      eg.addColorStop(0, rgba(col, 0.7 * a)); eg.addColorStop(1, rgba(col, 0));
+      ctx.fillStyle = eg; ctx.beginPath(); ctx.arc(s2[0].x, s2[0].y, 10, 0, Math.PI * 2); ctx.fill();
+
+      // segment 2 packets (orb -> chart) along combined s2+s3, parameterised by arc-ish length via samples
+      var pts = [];
+      for (var k = 0; k <= 40; k++) pts.push(bez(s2, k / 40));
+      for (var k2 = 1; k2 <= 60; k2++) pts.push(bez(s3, k2 / 60));
+      var cum = [0];
+      for (var q = 1; q < pts.length; q++) cum.push(cum[q - 1] + Math.hypot(pts[q].x - pts[q - 1].x, pts[q].y - pts[q - 1].y));
+      var total = cum[cum.length - 1] || 1;
+      function atLen(frac) {
+        var L = Math.max(0, Math.min(1, frac)) * total;
+        var lo = 0, hi = cum.length - 1;
+        while (lo < hi - 1) { var m = (lo + hi) >> 1; if (cum[m] <= L) lo = m; else hi = m; }
+        var seg = cum[hi] - cum[lo] || 1, f = (L - cum[lo]) / seg;
+        return { x: pts[lo].x + (pts[hi].x - pts[lo].x) * f, y: pts[lo].y + (pts[hi].y - pts[lo].y) * f };
+      }
+      function cometLen(u, size, tailFrac) {
+        var h = atLen(u), t0 = atLen(Math.max(0, u - tailFrac));
+        var g = ctx.createLinearGradient(t0.x, t0.y, h.x, h.y);
+        g.addColorStop(0, rgba(col, 0)); g.addColorStop(1, rgba(col, 0.9 * a));
+        ctx.strokeStyle = g; ctx.lineWidth = size * 0.9; ctx.lineCap = 'round';
+        ctx.beginPath(); ctx.moveTo(t0.x, t0.y); ctx.lineTo(h.x, h.y); ctx.stroke();
+        var hg = ctx.createRadialGradient(h.x, h.y, 0, h.x, h.y, size * 3.4);
+        hg.addColorStop(0, 'rgba(255,255,255,' + (0.98 * a).toFixed(3) + ')');
+        hg.addColorStop(0.3, rgba(col, 0.9 * a));
+        hg.addColorStop(1, rgba(col, 0));
+        ctx.fillStyle = hg; ctx.beginPath(); ctx.arc(h.x, h.y, size * 3.4, 0, Math.PI * 2); ctx.fill();
+      }
+      var n2 = active ? 7 : 4;
+      var sp2 = active ? 0.62 : 0.34;
+      var pu = prevU.s2;
+      for (var j = 0; j < n2; j++) {
+        var uu = (t * sp2 + j / n2) % 1;
+        if (pu[j] !== undefined && uu < pu[j] && st.dir) impacts.push({ t0: t, big: active, col: col });
+        pu[j] = uu;
+        cometLen(uu, active ? 2.8 : 2.2, active ? 0.07 : 0.06);
+        packets++;
+      }
+
+      // landing marker
+      var lg = ctx.createRadialGradient(land.x, land.y, 0, land.x, land.y, active ? 16 : 11);
+      lg.addColorStop(0, rgba(col, (active ? 0.8 : 0.55) * a)); lg.addColorStop(1, rgba(col, 0));
+      ctx.fillStyle = lg; ctx.beginPath(); ctx.arc(land.x, land.y, active ? 16 : 11, 0, Math.PI * 2); ctx.fill();
+      // impact ripples + sparks
+      impacts = impacts.filter(function (im) { return t - im.t0 < 0.8; });
+      impacts.forEach(function (im) {
+        var age = (t - im.t0) / 0.8;
+        var rr = 3 + age * (im.big ? 30 : 16);
+        ctx.strokeStyle = rgba(im.col, 0.85 * (1 - age) * a); ctx.lineWidth = im.big ? 1.8 : 1.2;
+        ctx.beginPath(); ctx.ellipse(land.x, land.y, rr, rr * 0.45, 0, Math.PI, Math.PI * 2); ctx.stroke();
+        ctx.beginPath(); ctx.ellipse(land.x, land.y, rr, rr * 0.45, 0, 0, Math.PI); ctx.stroke();
+        ctx.fillStyle = 'rgba(255,255,255,' + (0.9 * (1 - age) * a).toFixed(3) + ')';
+        ctx.beginPath(); ctx.arc(land.x, land.y, 2.4 * (1 - age) + 0.5, 0, Math.PI * 2); ctx.fill();
+        for (var s = 0; s < (im.big ? 6 : 4); s++) {
+          var sa = -Math.PI + (s + 0.5) / (im.big ? 6 : 4) * Math.PI;
+          var d0 = 3 + age * 8, d1 = 6 + age * (im.big ? 22 : 14);
+          ctx.strokeStyle = rgba(im.col, 0.7 * (1 - age) * a); ctx.lineWidth = 1;
+          ctx.beginPath(); ctx.moveTo(land.x + Math.cos(sa) * d0, land.y + Math.sin(sa) * d0 * 0.7);
+          ctx.lineTo(land.x + Math.cos(sa) * d1, land.y + Math.sin(sa) * d1 * 0.7); ctx.stroke();
+        }
+      });
+      ctx.restore();
+      drawn = 1;
+    }
+    // chart card glow only when active
+    var want = (st.dir && active) ? ('beam-active-' + st.dir.toLowerCase()) : '';
+    var cls = chartEl.className.replace(/\s*beam-active-(buy|sell)/g, '');
+    chartEl.className = want ? cls + ' ' + want : cls;
+
+    window.__beam = { dir: st.dir, level: st.level, alpha: +alpha.toFixed(3), drawing: drawn, packets: packets, impacts: impacts.length, land: null };
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
